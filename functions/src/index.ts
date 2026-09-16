@@ -356,7 +356,9 @@ export const registerSchoolAdminWithSetupCode = onCall(
         password,
       });
     } catch (error) {
-      logger.warn("School admin auth user creation failed");
+      logger.warn("School admin auth user creation failed", {
+        message: error instanceof Error ? error.message : String(error),
+      });
       throw new HttpsError(
         "already-exists",
         "Could not create admin account."
@@ -400,7 +402,9 @@ export const registerSchoolAdminWithSetupCode = onCall(
         logger.warn("Could not clean up auth user after school create failure");
       });
 
-      logger.error("School admin registration Firestore write failed");
+      logger.error("School admin registration Firestore write failed", {
+        message: error instanceof Error ? error.message : String(error),
+      });
       throw new HttpsError(
         "internal",
         "Could not create school admin account."
