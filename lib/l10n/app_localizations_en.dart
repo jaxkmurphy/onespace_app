@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'OneSpace App';
+  String get appTitle => 'BunúsNua';
 
   @override
   String get settings => 'Settings';
@@ -4294,7 +4294,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Whole-class safety guidance, support needs, sensory needs, or escalation notes. Avoid unnecessary private detail.';
 
   @override
-  String get checkFirst => 'Check first in OneSpace';
+  String get checkFirst => 'Check first in BunúsNua';
 
   @override
   String get checkFirstHint =>

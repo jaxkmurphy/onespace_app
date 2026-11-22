@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "OneSpace App",
+  "appTitle": "BunúsNua",
   "@appTitle": {
     "description": "Text used in the app for app title."
   },
@@ -5576,7 +5576,7 @@
   "mustKnowHint": "Non-negotiables, important context, and the things staff should not miss.",
   "safetySupports": "Safety and support notes",
   "safetySupportsHint": "Whole-class safety guidance, support needs, sensory needs, or escalation notes. Avoid unnecessary private detail.",
-  "checkFirst": "Check first in OneSpace",
+  "checkFirst": "Check first in BunúsNua",
   "checkFirstHint": "Which app areas should staff check first, such as Today Overview, Child Notes, Body Check, or Calm Plan.",
   "urgentGuidance": "Urgent guidance",
   "urgentGuidanceHint": "What staff should do immediately if something is urgent or unclear.",

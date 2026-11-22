@@ -524,21 +524,25 @@ class _LoginScreenState extends State<LoginScreen> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Container(
-                        width: 86,
-                        height: 86,
+                        width: 112,
+                        height: 112,
+                        padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: colourScheme.primaryContainer,
-                          borderRadius: BorderRadius.circular(28),
+                          color: colourScheme.surface,
+                          borderRadius: BorderRadius.circular(32),
+                          border: Border.all(
+                            color: colourScheme.outlineVariant,
+                          ),
                         ),
-                        child: Icon(
-                          Icons.school_rounded,
-                          size: 48,
-                          color: colourScheme.onPrimaryContainer,
+                        child: Image.asset(
+                          'assets/branding/bunusnua_symbol.png',
+                          fit: BoxFit.contain,
+                          semanticLabel: 'BunúsNua',
                         ),
                       ),
                       const SizedBox(height: 18),
                       Text(
-                        'OneSpace',
+                        'BunúsNua',
                         style: Theme.of(context).textTheme.headlineLarge
                             ?.copyWith(fontWeight: FontWeight.bold),
                         textAlign: TextAlign.center,

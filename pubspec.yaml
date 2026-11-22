@@ -1,5 +1,5 @@
 name: onespace_app
-description: "A new Flutter project."
+description: "BunúsNua classroom support and learning platform."
 publish_to: 'none'
 
 version: 1.0.0+1
@@ -39,6 +39,7 @@ flutter:
   generate: true
 
   assets:
+  - assets/branding/
   - assets/sounds/ocean/
   - assets/sounds/rain/
   - assets/sounds/wind/

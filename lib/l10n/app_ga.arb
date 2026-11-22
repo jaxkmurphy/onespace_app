@@ -1,6 +1,6 @@
 {
   "@@locale": "ga",
-  "appTitle": "Aip OneSpace",
+  "appTitle": "BunúsNua",
   "@appTitle": {
     "description": "Text used in the app for app title."
   },
@@ -5576,7 +5576,7 @@
   "mustKnowHint": "Rudaí nach féidir a scipeáil, comhthéacs tábhachtach, agus na rudaí nár chóir don fhoireann a chailleadh.",
   "safetySupports": "Nótaí sábháilteachta agus tacaíochta",
   "safetySupportsHint": "Treoir sábháilteachta don rang iomlán, riachtanais tacaíochta, riachtanais chéadfacha, nó nótaí ardaithe. Seachain sonraí príobháideacha nach bhfuil riachtanach.",
-  "checkFirst": "Seice?il ar dtús in OneSpace",
+  "checkFirst": "Seiceáil ar dtús in BunúsNua",
   "checkFirstHint": "Na codanna den aip ba chóir don fhoireann a sheiceáil ar dtús, mar shampla Forbhreathnú an Lae, Nótaí Páistí, Body Check, nó Calm Plan.",
   "urgentGuidance": "Treoir phráinneach",
   "urgentGuidanceHint": "Cad ba chóir don fhoireann a dhéanamh láithreach má tá rud éigin práinneach nó doiléir.",

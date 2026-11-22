@@ -620,7 +620,38 @@ class _ChildProfileDashboardState extends State<ChildProfileDashboard> {
                 );
               },
             ),
-            title: Text(l10n.childSpaceTitle(profile.name)),
+            title: Row(
+              children: [
+                Image.asset(
+                  'assets/branding/bunusnua_symbol.png',
+                  width: 32,
+                  height: 32,
+                  semanticLabel: 'BunúsNua',
+                ),
+                const SizedBox(width: 9),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'BunúsNua',
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      Text(
+                        l10n.childSpaceTitle(profile.name),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(fontWeight: FontWeight.w800),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
             actions: [
               if (_isFeatureEnabled(ClassroomFeature.backgroundPicker))
                 IconButton(

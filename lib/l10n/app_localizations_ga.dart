@@ -9,7 +9,7 @@ class AppLocalizationsGa extends AppLocalizations {
   AppLocalizationsGa([String locale = 'ga']) : super(locale);
 
   @override
-  String get appTitle => 'Aip OneSpace';
+  String get appTitle => 'BunúsNua';
 
   @override
   String get settings => 'Socruithe';
@@ -4363,7 +4363,7 @@ class AppLocalizationsGa extends AppLocalizations {
       'Treoir sábháilteachta don rang iomlán, riachtanais tacaíochta, riachtanais chéadfacha, nó nótaí ardaithe. Seachain sonraí príobháideacha nach bhfuil riachtanach.';
 
   @override
-  String get checkFirst => 'Seice?il ar dtús in OneSpace';
+  String get checkFirst => 'Seiceáil ar dtús in BunúsNua';
 
   @override
   String get checkFirstHint =>

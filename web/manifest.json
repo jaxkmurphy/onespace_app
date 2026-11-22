@@ -1,11 +1,11 @@
 {
-    "name": "onespace_app",
-    "short_name": "onespace_app",
+    "name": "BunúsNua",
+    "short_name": "BunúsNua",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "BunúsNua classroom support and learning platform.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

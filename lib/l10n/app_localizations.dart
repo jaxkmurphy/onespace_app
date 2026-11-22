@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// Text used in the app for app title.
   ///
   /// In en, this message translates to:
-  /// **'OneSpace App'**
+  /// **'BunúsNua'**
   String get appTitle;
 
   /// Text used in the app for settings.
@@ -7421,7 +7421,7 @@ abstract class AppLocalizations {
   /// Handover start-here check first section title.
   ///
   /// In en, this message translates to:
-  /// **'Check first in OneSpace'**
+  /// **'Check first in BunúsNua'**
   String get checkFirst;
 
   /// Hint for check-first handover field.
