@@ -25,8 +25,11 @@ class _LoginScreenState extends State<LoginScreen> {
   final classroomCodeController = TextEditingController();
   final classroomPinController = TextEditingController();
 
-  final FirestoreService _firestoreService = FirestoreService();
+  FirestoreService? _firestoreServiceInstance;
   final ClassroomAuthService _classroomAuthService = ClassroomAuthService();
+
+  FirestoreService get _firestoreService =>
+      _firestoreServiceInstance ??= FirestoreService();
 
   bool isRegistering = false;
   bool isLoading = false;
