@@ -9,6 +9,26 @@ class AppLocalizationsGa extends AppLocalizations {
   AppLocalizationsGa([String locale = 'ga']) : super(locale);
 
   @override
+  String get registrationSchoolNameHelp =>
+      'Cuir isteach an t-ainm is mian leat a thaispeáint don fhoireann do do scoil in BunúsNua.';
+
+  @override
+  String get registrationSchoolCodeHelp =>
+      'Roghnaigh cód do do scoil. Úsáideann an fhoireann é in éineacht le cód agus PIN an tseomra ranga chun síniú isteach.';
+
+  @override
+  String get registrationSetupCodeHelp =>
+      'Cuir isteach an cód a tugadh duit nuair a fuair tú cuireadh chun clárú. Ní hionann é agus an Cód Scoile a roghnaíonn tú thuas.';
+
+  @override
+  String get registrationAdminEmailHelp =>
+      'Cuir isteach seoladh ríomhphoist a bhfuil rochtain agat air. Úsáidfidh tú é chun síniú isteach agus cuntas BunúsNua do scoile a bhainistiú.';
+
+  @override
+  String get registrationPasswordHelp =>
+      'Cruthaigh focal faire do do chuntas riarthóra. Ní hionann é agus an PIN a úsáideann an fhoireann chun dul isteach i seomra ranga.';
+
+  @override
   String get appTitle => 'BunúsNua';
 
   @override

@@ -1,5 +1,10 @@
 {
   "@@locale": "en",
+  "registrationSchoolNameHelp": "Enter the name you want staff to see for your school in BunúsNua.",
+  "registrationSchoolCodeHelp": "Choose a code for your school. Staff use it with their classroom code and PIN to sign in.",
+  "registrationSetupCodeHelp": "Enter the code you were given when invited to register. This is different from the School Code you choose above.",
+  "registrationAdminEmailHelp": "Enter an email address you can access. You will use it to sign in and manage your school’s BunúsNua account.",
+  "registrationPasswordHelp": "Create a password for your admin account. This is separate from the PIN staff use to enter a classroom.",
   "appTitle": "BunúsNua",
   "@appTitle": {
     "description": "Text used in the app for app title."

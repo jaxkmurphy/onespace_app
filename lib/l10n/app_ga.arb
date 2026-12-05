@@ -1,5 +1,10 @@
 {
   "@@locale": "ga",
+  "registrationSchoolNameHelp": "Cuir isteach an t-ainm is mian leat a thaispeáint don fhoireann do do scoil in BunúsNua.",
+  "registrationSchoolCodeHelp": "Roghnaigh cód do do scoil. Úsáideann an fhoireann é in éineacht le cód agus PIN an tseomra ranga chun síniú isteach.",
+  "registrationSetupCodeHelp": "Cuir isteach an cód a tugadh duit nuair a fuair tú cuireadh chun clárú. Ní hionann é agus an Cód Scoile a roghnaíonn tú thuas.",
+  "registrationAdminEmailHelp": "Cuir isteach seoladh ríomhphoist a bhfuil rochtain agat air. Úsáidfidh tú é chun síniú isteach agus cuntas BunúsNua do scoile a bhainistiú.",
+  "registrationPasswordHelp": "Cruthaigh focal faire do do chuntas riarthóra. Ní hionann é agus an PIN a úsáideann an fhoireann chun dul isteach i seomra ranga.",
   "appTitle": "BunúsNua",
   "@appTitle": {
     "description": "Text used in the app for app title."

@@ -277,6 +277,33 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
+  Widget? _registrationHelp(String label, String message, [Widget? trailing]) {
+    if (!isRegistering) return trailing;
+
+    final help = IconButton(
+      tooltip: label,
+      icon: const Icon(Icons.help_outline_rounded, size: 20),
+      onPressed:
+          () => showDialog<void>(
+            context: context,
+            builder:
+                (context) => AlertDialog(
+                  scrollable: true,
+                  title: Text(label),
+                  content: Text(message),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.of(context).pop(),
+                      child: Text(context.l10n.close),
+                    ),
+                  ],
+                ),
+          ),
+    );
+    if (trailing == null) return help;
+    return Row(mainAxisSize: MainAxisSize.min, children: [help, trailing]);
+  }
+
   Widget _buildAdminLoginForm() {
     return Column(
       children: [
@@ -287,6 +314,10 @@ class _LoginScreenState extends State<LoginScreen> {
             decoration: InputDecoration(
               labelText: context.l10n.schoolName,
               hintText: context.l10n.schoolNameHint,
+              suffixIcon: _registrationHelp(
+                context.l10n.schoolName,
+                context.l10n.registrationSchoolNameHelp,
+              ),
               prefixIcon: const Icon(Icons.school_outlined),
               border: const OutlineInputBorder(),
             ),
@@ -299,6 +330,10 @@ class _LoginScreenState extends State<LoginScreen> {
             decoration: InputDecoration(
               labelText: context.l10n.schoolCode,
               hintText: context.l10n.schoolCodeHint,
+              suffixIcon: _registrationHelp(
+                context.l10n.schoolCode,
+                context.l10n.registrationSchoolCodeHelp,
+              ),
               prefixIcon: const Icon(Icons.badge_outlined),
               border: const OutlineInputBorder(),
             ),
@@ -312,24 +347,28 @@ class _LoginScreenState extends State<LoginScreen> {
               labelText: context.l10n.schoolSetupCode,
               hintText: context.l10n.schoolSetupCodeHint,
               prefixIcon: const Icon(Icons.verified_user_outlined),
-              suffixIcon: IconButton(
-                tooltip:
+              suffixIcon: _registrationHelp(
+                context.l10n.schoolSetupCode,
+                context.l10n.registrationSetupCodeHelp,
+                IconButton(
+                  tooltip:
+                      _showSetupCode
+                          ? context.l10n.hidePassword
+                          : context.l10n.showPassword,
+                  icon: Icon(
                     _showSetupCode
-                        ? context.l10n.hidePassword
-                        : context.l10n.showPassword,
-                icon: Icon(
-                  _showSetupCode
-                      ? Icons.visibility_off_outlined
-                      : Icons.visibility_outlined,
+                        ? Icons.visibility_off_outlined
+                        : Icons.visibility_outlined,
+                  ),
+                  onPressed:
+                      isLoading
+                          ? null
+                          : () {
+                            setState(() {
+                              _showSetupCode = !_showSetupCode;
+                            });
+                          },
                 ),
-                onPressed:
-                    isLoading
-                        ? null
-                        : () {
-                          setState(() {
-                            _showSetupCode = !_showSetupCode;
-                          });
-                        },
               ),
               border: const OutlineInputBorder(),
             ),
@@ -342,6 +381,10 @@ class _LoginScreenState extends State<LoginScreen> {
           textInputAction: TextInputAction.next,
           decoration: InputDecoration(
             labelText: context.l10n.adminEmail,
+            suffixIcon: _registrationHelp(
+              context.l10n.adminEmail,
+              context.l10n.registrationAdminEmailHelp,
+            ),
             prefixIcon: const Icon(Icons.email_outlined),
             border: const OutlineInputBorder(),
           ),
@@ -357,24 +400,28 @@ class _LoginScreenState extends State<LoginScreen> {
           decoration: InputDecoration(
             labelText: context.l10n.password,
             prefixIcon: const Icon(Icons.lock_outline),
-            suffixIcon: IconButton(
-              tooltip:
+            suffixIcon: _registrationHelp(
+              context.l10n.password,
+              context.l10n.registrationPasswordHelp,
+              IconButton(
+                tooltip:
+                    _showAdminPassword
+                        ? context.l10n.hidePassword
+                        : context.l10n.showPassword,
+                icon: Icon(
                   _showAdminPassword
-                      ? context.l10n.hidePassword
-                      : context.l10n.showPassword,
-              icon: Icon(
-                _showAdminPassword
-                    ? Icons.visibility_off_outlined
-                    : Icons.visibility_outlined,
+                      ? Icons.visibility_off_outlined
+                      : Icons.visibility_outlined,
+                ),
+                onPressed:
+                    isLoading
+                        ? null
+                        : () {
+                          setState(() {
+                            _showAdminPassword = !_showAdminPassword;
+                          });
+                        },
               ),
-              onPressed:
-                  isLoading
-                      ? null
-                      : () {
-                        setState(() {
-                          _showAdminPassword = !_showAdminPassword;
-                        });
-                      },
             ),
             border: const OutlineInputBorder(),
           ),

@@ -98,6 +98,36 @@ abstract class AppLocalizations {
     Locale('ga'),
   ];
 
+  /// No description provided for @registrationSchoolNameHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the name you want staff to see for your school in BunúsNua.'**
+  String get registrationSchoolNameHelp;
+
+  /// No description provided for @registrationSchoolCodeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a code for your school. Staff use it with their classroom code and PIN to sign in.'**
+  String get registrationSchoolCodeHelp;
+
+  /// No description provided for @registrationSetupCodeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code you were given when invited to register. This is different from the School Code you choose above.'**
+  String get registrationSetupCodeHelp;
+
+  /// No description provided for @registrationAdminEmailHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an email address you can access. You will use it to sign in and manage your school’s BunúsNua account.'**
+  String get registrationAdminEmailHelp;
+
+  /// No description provided for @registrationPasswordHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a password for your admin account. This is separate from the PIN staff use to enter a classroom.'**
+  String get registrationPasswordHelp;
+
   /// Text used in the app for app title.
   ///
   /// In en, this message translates to:

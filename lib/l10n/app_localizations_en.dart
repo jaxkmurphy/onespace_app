@@ -9,6 +9,26 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get registrationSchoolNameHelp =>
+      'Enter the name you want staff to see for your school in BunúsNua.';
+
+  @override
+  String get registrationSchoolCodeHelp =>
+      'Choose a code for your school. Staff use it with their classroom code and PIN to sign in.';
+
+  @override
+  String get registrationSetupCodeHelp =>
+      'Enter the code you were given when invited to register. This is different from the School Code you choose above.';
+
+  @override
+  String get registrationAdminEmailHelp =>
+      'Enter an email address you can access. You will use it to sign in and manage your school’s BunúsNua account.';
+
+  @override
+  String get registrationPasswordHelp =>
+      'Create a password for your admin account. This is separate from the PIN staff use to enter a classroom.';
+
+  @override
   String get appTitle => 'BunúsNua';
 
   @override
