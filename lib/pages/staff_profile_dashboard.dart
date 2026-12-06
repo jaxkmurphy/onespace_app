@@ -6,6 +6,7 @@ import '../models/classroom_feature.dart';
 import '../models/body_check_report.dart';
 import '../models/staff_profile.dart';
 import '../services/classroom_session_service.dart';
+import 'staff_rota_page.dart';
 import '../services/firestore_service.dart';
 import '../l10n/l10n.dart';
 import '../l10n/learning_game_localizations.dart';
@@ -162,6 +163,24 @@ class _StaffProfileDashboardState extends State<StaffProfileDashboard> {
                 : null;
 
         final dailyTools = <Widget>[
+          if (_session.hasClassroomSession &&
+              widget.profile.staffRole == StaffRole.sna)
+            StaffDashboardFeatureCard(
+              icon: Icons.event_note_rounded,
+              title: l10n.myRota,
+              subtitle: l10n.rotaHelp,
+              color: const Color(0xFF42A5F5),
+              onTap:
+                  () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder:
+                          (_) => StaffRotaPage.forProfile(
+                            widget.profile,
+                            editable: true,
+                          ),
+                    ),
+                  ),
+            ),
           if (_isFeatureEnabled(ClassroomFeature.zones))
             StaffDashboardFeatureCard(
               icon: Icons.palette_rounded,
@@ -823,7 +842,7 @@ class _StaffHeroCard extends StatelessWidget {
                 Text(
                   profile.role.trim().isEmpty
                       ? context.l10n.staffLabel
-                      : profile.role,
+                      : profile.staffRole?.label(context.l10n) ?? profile.role,
                   style: const TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.w800,

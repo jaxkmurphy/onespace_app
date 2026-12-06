@@ -31,7 +31,7 @@ class _AddProfilePageState extends State<AddProfilePage> {
   bool isStaff = true;
 
   final TextEditingController nameController = TextEditingController();
-  final TextEditingController roleController = TextEditingController();
+  StaffRole? _selectedRole;
   final TextEditingController ageController = TextEditingController();
 
   List<String> childIconSequence = [];
@@ -82,7 +82,7 @@ class _AddProfilePageState extends State<AddProfilePage> {
 
     try {
       if (isStaff) {
-        final role = roleController.text.trim();
+        final role = _selectedRole!.name;
 
         final profile = StaffProfile(
           id: '',
@@ -175,7 +175,6 @@ class _AddProfilePageState extends State<AddProfilePage> {
   @override
   void dispose() {
     nameController.dispose();
-    roleController.dispose();
     ageController.dispose();
     super.dispose();
   }
@@ -350,15 +349,26 @@ class _AddProfilePageState extends State<AddProfilePage> {
                             ),
                             const SizedBox(height: 16),
                             if (isStaff)
-                              TextFormField(
-                                controller: roleController,
+                              DropdownButtonFormField<StaffRole>(
+                                initialValue: _selectedRole,
+                                isExpanded: true,
+                                items: [
+                                  for (final role in StaffRole.values)
+                                    DropdownMenuItem(
+                                      value: role,
+                                      child: Text(role.label(context.l10n)),
+                                    ),
+                                ],
+                                onChanged:
+                                    (role) =>
+                                        setState(() => _selectedRole = role),
                                 decoration: InputDecoration(
                                   labelText: context.l10n.role,
                                   prefixIcon: const Icon(Icons.work_outline),
                                   border: const OutlineInputBorder(),
                                 ),
                                 validator: (val) {
-                                  if (val == null || val.trim().isEmpty) {
+                                  if (val == null) {
                                     return context.l10n.roleRequired;
                                   }
                                   return null;

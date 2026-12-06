@@ -9,6 +9,67 @@ class AppLocalizationsGa extends AppLocalizations {
   AppLocalizationsGa([String locale = 'ga']) : super(locale);
 
   @override
+  String get rota => 'Rota foirne';
+
+  @override
+  String get myRota => 'Mo rota';
+
+  @override
+  String get rotaHelp =>
+      'Pleanáil tacaíocht do dhaltaí agus seiceálacha laethúla.';
+
+  @override
+  String get rotaSlot => 'Cuir sliotán ama leis';
+
+  @override
+  String get rotaSupporting => 'Ag tacú le';
+
+  @override
+  String get rotaWhere => 'Áit / treoir';
+
+  @override
+  String get rotaCheck => 'Seiceáil laethúil';
+
+  @override
+  String get rotaAbsent => 'Asláithreachtaí';
+
+  @override
+  String get rotaReview => 'Dalta as láthair — athbhreithnigh an sliotán';
+
+  @override
+  String get rotaTemplate => 'Cuir teimpléad an tseicliosta in eagar';
+
+  @override
+  String get rotaLines => 'Mír amháin den seicliosta in aghaidh na líne';
+
+  @override
+  String get rotaNoStaff => 'Níl próifílí CRS ann fós';
+
+  @override
+  String get rotaEnd => 'Am deiridh';
+
+  @override
+  String get rotaStart => 'Am tosaithe';
+
+  @override
+  String get rotaCover => 'Ionadaíocht';
+
+  @override
+  String get rotaAttend => 'Déan athbhreithniú ar an lá le chéile';
+
+  @override
+  String get rotaTomorrow => 'Seiceáil a bhfuil ag teastáil don lá amárach';
+
+  @override
+  String get staffRoleTeacher => 'Múinteoir';
+
+  @override
+  String get staffRoleSna => 'Cúntóir Riachtanas Speisialta';
+
+  @override
+  String get staffRoleSubstitute => 'Ionadaí';
+
+  @override
   String get registrationSchoolNameHelp =>
       'Cuir isteach an t-ainm is mian leat a thaispeáint don fhoireann do do scoil in BunúsNua.';
 

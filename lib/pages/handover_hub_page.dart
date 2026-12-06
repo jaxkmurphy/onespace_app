@@ -5,6 +5,8 @@ import '../models/handover_quick_note.dart';
 import '../models/staff_handover_document.dart';
 import '../models/staff_profile.dart';
 import '../services/firestore_service.dart';
+import '../services/classroom_session_service.dart';
+import 'staff_rota_page.dart';
 
 class HandoverHubPage extends StatefulWidget {
   final StaffProfile currentStaff;
@@ -25,6 +27,25 @@ class _HandoverHubPageState extends State<HandoverHubPage> {
       child: Scaffold(
         appBar: AppBar(
           title: Text(context.l10n.handoverHub),
+          actions: [
+            if (ClassroomSessionService.instance.hasClassroomSession &&
+                (widget.currentStaff.staffRole == StaffRole.sna ||
+                    widget.currentStaff.staffRole == StaffRole.substitute))
+              IconButton(
+                tooltip: context.l10n.rota,
+                icon: const Icon(Icons.event_note_rounded),
+                onPressed:
+                    () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder:
+                            (_) => StaffRotaPage.forProfile(
+                              widget.currentStaff,
+                              editable: true,
+                            ),
+                      ),
+                    ),
+              ),
+          ],
           bottom: TabBar(
             tabs: [
               Tab(

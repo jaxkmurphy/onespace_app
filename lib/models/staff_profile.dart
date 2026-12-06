@@ -1,7 +1,25 @@
+enum StaffRole {
+  teacher,
+  sna,
+  substitute,
+  other;
+
+  static StaffRole? fromStoredValue(String value) {
+    return switch (value.trim().toLowerCase().replaceAll(RegExp(r'\s+'), ' ')) {
+      'teacher' => teacher,
+      'sna' || 'special needs assistant' => sna,
+      'sub' || 'substitute' || 'substitute teacher' => substitute,
+      'other' => other,
+      _ => null,
+    };
+  }
+}
+
 class StaffProfile {
   final String id;
   final String name;
   final String role;
+  StaffRole? get staffRole => StaffRole.fromStoredValue(role);
   final String teacherUid;
 
   final double circleTimeX;
@@ -19,13 +37,13 @@ class StaffProfile {
   });
 
   Map<String, dynamic> toMap() => {
-        'name': name,
-        'role': role,
-        'teacherUid': teacherUid,
-        'circleTimeX': circleTimeX,
-        'circleTimeY': circleTimeY,
-        'circleTimeSide': circleTimeSide,
-      };
+    'name': name,
+    'role': role,
+    'teacherUid': teacherUid,
+    'circleTimeX': circleTimeX,
+    'circleTimeY': circleTimeY,
+    'circleTimeSide': circleTimeSide,
+  };
 
   factory StaffProfile.fromMap(String id, Map<String, dynamic> data) {
     return StaffProfile(

@@ -98,6 +98,126 @@ abstract class AppLocalizations {
     Locale('ga'),
   ];
 
+  /// No description provided for @rota.
+  ///
+  /// In en, this message translates to:
+  /// **'Staff rota'**
+  String get rota;
+
+  /// No description provided for @myRota.
+  ///
+  /// In en, this message translates to:
+  /// **'My rota'**
+  String get myRota;
+
+  /// No description provided for @rotaHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan pupil support and daily check-ins.'**
+  String get rotaHelp;
+
+  /// No description provided for @rotaSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Add time slot'**
+  String get rotaSlot;
+
+  /// No description provided for @rotaSupporting.
+  ///
+  /// In en, this message translates to:
+  /// **'Supporting'**
+  String get rotaSupporting;
+
+  /// No description provided for @rotaWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where / instruction'**
+  String get rotaWhere;
+
+  /// No description provided for @rotaCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily check-in'**
+  String get rotaCheck;
+
+  /// No description provided for @rotaAbsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Absences'**
+  String get rotaAbsent;
+
+  /// No description provided for @rotaReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Pupil absent — review slot'**
+  String get rotaReview;
+
+  /// No description provided for @rotaTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit checklist template'**
+  String get rotaTemplate;
+
+  /// No description provided for @rotaLines.
+  ///
+  /// In en, this message translates to:
+  /// **'One checklist item per line'**
+  String get rotaLines;
+
+  /// No description provided for @rotaNoStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'No SNA profiles yet'**
+  String get rotaNoStaff;
+
+  /// No description provided for @rotaEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End time'**
+  String get rotaEnd;
+
+  /// No description provided for @rotaStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start time'**
+  String get rotaStart;
+
+  /// No description provided for @rotaCover.
+  ///
+  /// In en, this message translates to:
+  /// **'Covering'**
+  String get rotaCover;
+
+  /// No description provided for @rotaAttend.
+  ///
+  /// In en, this message translates to:
+  /// **'Review the day together'**
+  String get rotaAttend;
+
+  /// No description provided for @rotaTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Check what is needed for tomorrow'**
+  String get rotaTomorrow;
+
+  /// No description provided for @staffRoleTeacher.
+  ///
+  /// In en, this message translates to:
+  /// **'Teacher'**
+  String get staffRoleTeacher;
+
+  /// No description provided for @staffRoleSna.
+  ///
+  /// In en, this message translates to:
+  /// **'SNA'**
+  String get staffRoleSna;
+
+  /// No description provided for @staffRoleSubstitute.
+  ///
+  /// In en, this message translates to:
+  /// **'Substitute'**
+  String get staffRoleSubstitute;
+
   /// No description provided for @registrationSchoolNameHelp.
   ///
   /// In en, this message translates to:

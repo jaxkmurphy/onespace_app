@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'staff_rota_page.dart';
 import 'package:flutter/services.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../l10n/l10n.dart';
@@ -460,6 +461,21 @@ class _ClassroomDetailsPageState extends State<ClassroomDetailsPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
+                        OutlinedButton.icon(
+                          icon: const Icon(Icons.event_note_rounded),
+                          label: Text(context.l10n.rota),
+                          onPressed:
+                              () => Navigator.of(context).push(
+                                MaterialPageRoute<void>(
+                                  builder:
+                                      (_) => StaffRotaPage(
+                                        schoolId: widget.schoolId,
+                                        classroomId: widget.classroomId,
+                                        admin: true,
+                                      ),
+                                ),
+                              ),
+                        ),
                         _ClassroomOverviewCard(
                           classroom: classroom,
                           firestoreService: _firestoreService,

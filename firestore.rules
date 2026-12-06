@@ -81,6 +81,15 @@ service cloud.firestore {
       }
 
       match /classrooms/{classroomId} {
+        match /rota_days/{day} {
+          allow read, create, update: if canAccessClassroom(schoolId, classroomId);
+        }
+
+        match /rota_settings/{documentId} {
+          allow read: if canAccessClassroom(schoolId, classroomId);
+          allow create, update: if isSchoolAdmin(schoolId);
+        }
+
         allow get: if canAccessClassroom(schoolId, classroomId);
         allow list, create, update: if isSchoolAdmin(schoolId);
         allow delete: if false;

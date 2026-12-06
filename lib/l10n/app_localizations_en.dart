@@ -9,6 +9,66 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get rota => 'Staff rota';
+
+  @override
+  String get myRota => 'My rota';
+
+  @override
+  String get rotaHelp => 'Plan pupil support and daily check-ins.';
+
+  @override
+  String get rotaSlot => 'Add time slot';
+
+  @override
+  String get rotaSupporting => 'Supporting';
+
+  @override
+  String get rotaWhere => 'Where / instruction';
+
+  @override
+  String get rotaCheck => 'Daily check-in';
+
+  @override
+  String get rotaAbsent => 'Absences';
+
+  @override
+  String get rotaReview => 'Pupil absent — review slot';
+
+  @override
+  String get rotaTemplate => 'Edit checklist template';
+
+  @override
+  String get rotaLines => 'One checklist item per line';
+
+  @override
+  String get rotaNoStaff => 'No SNA profiles yet';
+
+  @override
+  String get rotaEnd => 'End time';
+
+  @override
+  String get rotaStart => 'Start time';
+
+  @override
+  String get rotaCover => 'Covering';
+
+  @override
+  String get rotaAttend => 'Review the day together';
+
+  @override
+  String get rotaTomorrow => 'Check what is needed for tomorrow';
+
+  @override
+  String get staffRoleTeacher => 'Teacher';
+
+  @override
+  String get staffRoleSna => 'SNA';
+
+  @override
+  String get staffRoleSubstitute => 'Substitute';
+
+  @override
   String get registrationSchoolNameHelp =>
       'Enter the name you want staff to see for your school in BunúsNua.';
 

@@ -328,19 +328,6 @@ class _ChildProfileDashboardState extends State<ChildProfileDashboard> {
 
   List<_DashboardFeature> _myDayFeatures(AppLocalizations l10n) {
     return [
-      if (_isFeatureEnabled(ClassroomFeature.circleTime))
-        _DashboardFeature(
-          icon: Icons.groups_rounded,
-          title: l10n.circleTime,
-          subtitle: l10n.childCircleTimeSubtitle,
-          color: const Color(0xFF7E57C2),
-          onTap: () {
-            _pushNamedKeepingScroll(
-              '/circle-time',
-              arguments: {'teacherUid': profile.teacherUid, 'child': profile},
-            );
-          },
-        ),
       if (_isFeatureEnabled(ClassroomFeature.schedules))
         _DashboardFeature(
           icon: Icons.calendar_today_rounded,
