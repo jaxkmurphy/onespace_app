@@ -15,11 +15,13 @@ class StaffRotaPage extends StatefulWidget {
     this.staff,
     this.admin = false,
     this.editable = false,
+    this.targetStaffId,
   });
 
   factory StaffRotaPage.forProfile(
     StaffProfile staff, {
     bool editable = false,
+    String? targetStaffId,
   }) {
     final session = ClassroomSessionService.instance;
     return StaffRotaPage(
@@ -27,6 +29,7 @@ class StaffRotaPage extends StatefulWidget {
       classroomId: session.requireClassroomId,
       staff: staff,
       editable: editable,
+      targetStaffId: targetStaffId,
     );
   }
 
@@ -35,6 +38,7 @@ class StaffRotaPage extends StatefulWidget {
   final StaffProfile? staff;
   final bool admin;
   final bool editable;
+  final String? targetStaffId;
 
   @override
   State<StaffRotaPage> createState() => _StaffRotaPageState();
@@ -262,6 +266,10 @@ class _StaffRotaPageState extends State<StaffRotaPage> {
                           final day = _day;
                           final data = daySnapshot.data!.data() ?? {};
                           final covers = _map(data['covers']);
+                          final targetStaffId = widget.targetStaffId;
+                          if (targetStaffId != null) {
+                            choices.removeWhere((p) => p.id != targetStaffId);
+                          }
                           if (!widget.admin &&
                               widget.staff?.staffRole != StaffRole.sna) {
                             choices.removeWhere(
@@ -421,7 +429,14 @@ class _StaffRotaPageState extends State<StaffRotaPage> {
                 }
               },
             ),
-            if (selected == null) ListTile(title: Text(l10n.rotaNoStaff)),
+            if (selected == null)
+              ListTile(
+                title: Text(
+                  widget.staff?.staffRole == StaffRole.substitute
+                      ? l10n.noRotaCoverForDate
+                      : l10n.rotaNoStaff,
+                ),
+              ),
             for (final pupil in pupils.where((p) {
               final notice = _map(absent[p.id]);
               if (widget.admin) return notice['source'] == 'staff';

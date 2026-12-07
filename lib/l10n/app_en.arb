@@ -1,5 +1,7 @@
 {
   "@@locale": "en",
+  "viewRota": "View Rota",
+  "noRotaCoverForDate": "No cover assigned for this date.",
   "rota": "Staff rota",
   "myRota": "My rota",
   "rotaHelp": "Plan pupil support and daily check-ins.",

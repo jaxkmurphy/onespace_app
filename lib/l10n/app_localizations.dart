@@ -98,6 +98,18 @@ abstract class AppLocalizations {
     Locale('ga'),
   ];
 
+  /// No description provided for @viewRota.
+  ///
+  /// In en, this message translates to:
+  /// **'View Rota'**
+  String get viewRota;
+
+  /// No description provided for @noRotaCoverForDate.
+  ///
+  /// In en, this message translates to:
+  /// **'No cover assigned for this date.'**
+  String get noRotaCoverForDate;
+
   /// No description provided for @rota.
   ///
   /// In en, this message translates to:

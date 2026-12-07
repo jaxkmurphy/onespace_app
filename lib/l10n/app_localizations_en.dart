@@ -9,6 +9,12 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get viewRota => 'View Rota';
+
+  @override
+  String get noRotaCoverForDate => 'No cover assigned for this date.';
+
+  @override
   String get rota => 'Staff rota';
 
   @override

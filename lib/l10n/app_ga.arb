@@ -1,5 +1,7 @@
 {
   "@@locale": "ga",
+  "viewRota": "Féach ar an rota",
+  "noRotaCoverForDate": "Níl aon ionadaíocht sannta don dáta seo.",
   "rota": "Rota foirne",
   "myRota": "Mo rota",
   "rotaHelp": "Pleanáil tacaíocht do dhaltaí agus seiceálacha laethúla.",

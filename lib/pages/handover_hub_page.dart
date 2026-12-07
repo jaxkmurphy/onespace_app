@@ -27,25 +27,6 @@ class _HandoverHubPageState extends State<HandoverHubPage> {
       child: Scaffold(
         appBar: AppBar(
           title: Text(context.l10n.handoverHub),
-          actions: [
-            if (ClassroomSessionService.instance.hasClassroomSession &&
-                (widget.currentStaff.staffRole == StaffRole.sna ||
-                    widget.currentStaff.staffRole == StaffRole.substitute))
-              IconButton(
-                tooltip: context.l10n.rota,
-                icon: const Icon(Icons.event_note_rounded),
-                onPressed:
-                    () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder:
-                            (_) => StaffRotaPage.forProfile(
-                              widget.currentStaff,
-                              editable: true,
-                            ),
-                      ),
-                    ),
-              ),
-          ],
           bottom: TabBar(
             tabs: [
               Tab(
@@ -785,6 +766,7 @@ class _StaffDocumentsTab extends StatelessWidget {
                 padding: const EdgeInsets.only(bottom: 14),
                 child: _StaffDocumentCard(
                   staff: staff,
+                  viewer: currentStaff,
                   canEdit: staff.id == currentStaff.id,
                   firestoreService: firestoreService,
                 ),
@@ -799,11 +781,13 @@ class _StaffDocumentsTab extends StatelessWidget {
 
 class _StaffDocumentCard extends StatelessWidget {
   final StaffProfile staff;
+  final StaffProfile viewer;
   final bool canEdit;
   final FirestoreService firestoreService;
 
   const _StaffDocumentCard({
     required this.staff,
+    required this.viewer,
     required this.canEdit,
     required this.firestoreService,
   });
@@ -1014,6 +998,31 @@ class _StaffDocumentCard extends StatelessWidget {
                       child: const Icon(Icons.visibility_rounded),
                     ),
             children: [
+              if (ClassroomSessionService.instance.hasClassroomSession &&
+                  staff.staffRole == StaffRole.sna &&
+                  (viewer.id == staff.id ||
+                      viewer.staffRole == StaffRole.substitute))
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 16, bottom: 8),
+                  child: Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: TextButton.icon(
+                      icon: const Icon(Icons.event_note_rounded),
+                      label: Text(context.l10n.viewRota),
+                      onPressed:
+                          () => Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder:
+                                  (_) => StaffRotaPage.forProfile(
+                                    viewer,
+                                    editable: viewer.id == staff.id,
+                                    targetStaffId: staff.id,
+                                  ),
+                            ),
+                          ),
+                    ),
+                  ),
+                ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 18),
                 child: Column(

@@ -9,6 +9,12 @@ class AppLocalizationsGa extends AppLocalizations {
   AppLocalizationsGa([String locale = 'ga']) : super(locale);
 
   @override
+  String get viewRota => 'Féach ar an rota';
+
+  @override
+  String get noRotaCoverForDate => 'Níl aon ionadaíocht sannta don dáta seo.';
+
+  @override
   String get rota => 'Rota foirne';
 
   @override
