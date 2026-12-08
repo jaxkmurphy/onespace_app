@@ -21,7 +21,13 @@ enum ClassroomFeature {
   calmPlan('calmPlan'),
   classroomHelper('classroomHelper'),
   voiceLines('voiceLines'),
-  backgroundPicker('backgroundPicker');
+  backgroundPicker('backgroundPicker'),
+  staffRota('staffRota'),
+  childAccess('childAccess'),
+  guidelines('guidelines'),
+  mediaLibrary('mediaLibrary'),
+  aboutMe('aboutMe'),
+  supportPlans('supportPlans');
 
   final String key;
 
@@ -57,12 +63,25 @@ enum ClassroomFeature {
       }
     }
 
+    if (!value.contains(_expandedControlsMarker)) {
+      features.addAll([staffRota, childAccess, guidelines, mediaLibrary]);
+    }
+    if (!value.contains(_aboutMeMarker)) features.add(aboutMe);
+    if (!value.contains('_supportPlansControlsV1')) features.add(supportPlans);
     return features;
   }
 
   static List<String> toFirestoreValue(Set<ClassroomFeature> features) {
-    return features.map((feature) => feature.key).toList()..sort();
+    return [
+      for (final feature in features) feature.key,
+      _expandedControlsMarker,
+      _aboutMeMarker,
+      '_supportPlansControlsV1',
+    ]..sort();
   }
+
+  static const _expandedControlsMarker = '_expandedControlsV1';
+  static const _aboutMeMarker = '_aboutMeControlsV1';
 }
 
 extension ClassroomFeatureLabels on ClassroomFeature {
@@ -77,7 +96,7 @@ extension ClassroomFeatureLabels on ClassroomFeature {
       case ClassroomFeature.points:
         return 'Points';
       case ClassroomFeature.whenThen:
-        return 'When-Then';
+        return 'Now/Next';
       case ClassroomFeature.visualTimer:
         return 'Visual Timer';
       case ClassroomFeature.bodyCheck:
@@ -114,6 +133,18 @@ extension ClassroomFeatureLabels on ClassroomFeature {
         return 'Voice Lines';
       case ClassroomFeature.backgroundPicker:
         return 'Background Picker';
+      case ClassroomFeature.staffRota:
+        return 'Staff Rota';
+      case ClassroomFeature.childAccess:
+        return 'Child Access';
+      case ClassroomFeature.guidelines:
+        return 'Guidelines';
+      case ClassroomFeature.mediaLibrary:
+        return 'Media Library';
+      case ClassroomFeature.aboutMe:
+        return 'About Me';
+      case ClassroomFeature.supportPlans:
+        return 'Student Support Plans';
     }
   }
 
@@ -128,7 +159,7 @@ extension ClassroomFeatureLabels on ClassroomFeature {
       case ClassroomFeature.points:
         return 'Classroom and child points/rewards.';
       case ClassroomFeature.whenThen:
-        return 'When-Then boards for children.';
+        return 'Now/Next visual boards for children.';
       case ClassroomFeature.visualTimer:
         return 'Shared visual timer.';
       case ClassroomFeature.bodyCheck:
@@ -165,6 +196,18 @@ extension ClassroomFeatureLabels on ClassroomFeature {
         return 'Child voice lines.';
       case ClassroomFeature.backgroundPicker:
         return 'Child background colour picker.';
+      case ClassroomFeature.staffRota:
+        return 'Staff rotas, absences and daily check-ins.';
+      case ClassroomFeature.childAccess:
+        return 'Staff controls for locking child profiles.';
+      case ClassroomFeature.guidelines:
+        return 'Staff access to guidance documents.';
+      case ClassroomFeature.mediaLibrary:
+        return 'Staff media library and upload tools.';
+      case ClassroomFeature.aboutMe:
+        return 'Pupil strengths, preferences and practical support.';
+      case ClassroomFeature.supportPlans:
+        return 'Pupil goals, support strategies and review dates.';
     }
   }
 }

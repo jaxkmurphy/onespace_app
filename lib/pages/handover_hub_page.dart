@@ -7,11 +7,20 @@ import '../models/staff_profile.dart';
 import '../services/firestore_service.dart';
 import '../services/classroom_session_service.dart';
 import 'staff_rota_page.dart';
+import 'about_me_page.dart';
 
 class HandoverHubPage extends StatefulWidget {
   final StaffProfile currentStaff;
 
-  const HandoverHubPage({super.key, required this.currentStaff});
+  final bool showRota;
+  final bool showAboutMe;
+
+  const HandoverHubPage({
+    super.key,
+    required this.currentStaff,
+    this.showRota = false,
+    this.showAboutMe = false,
+  });
 
   @override
   State<HandoverHubPage> createState() => _HandoverHubPageState();
@@ -22,12 +31,18 @@ class _HandoverHubPageState extends State<HandoverHubPage> {
 
   @override
   Widget build(BuildContext context) {
+    final session = ClassroomSessionService.instance;
+    final schoolId = session.schoolId;
+    final classroomId = session.classroomId;
+    final showAboutMe =
+        widget.showAboutMe && schoolId != null && classroomId != null;
     return DefaultTabController(
-      length: 3,
+      length: showAboutMe ? 4 : 3,
       child: Scaffold(
         appBar: AppBar(
           title: Text(context.l10n.handoverHub),
           bottom: TabBar(
+            isScrollable: showAboutMe && MediaQuery.sizeOf(context).width < 700,
             tabs: [
               Tab(
                 icon: const Icon(Icons.flag_rounded),
@@ -41,6 +56,11 @@ class _HandoverHubPageState extends State<HandoverHubPage> {
                 icon: const Icon(Icons.sticky_note_2_rounded),
                 text: context.l10n.handoverQuickNotesTab,
               ),
+              if (showAboutMe)
+                Tab(
+                  icon: const Icon(Icons.person_search_rounded),
+                  text: context.l10n.aboutMeTitle,
+                ),
             ],
           ),
         ),
@@ -50,19 +70,38 @@ class _HandoverHubPageState extends State<HandoverHubPage> {
               currentStaff: widget.currentStaff,
               firestoreService: _firestoreService,
             ),
-            _StaffDocumentsTab(
-              currentStaff: widget.currentStaff,
-              firestoreService: _firestoreService,
+            _centerTab(
+              _StaffDocumentsTab(
+                showRota: widget.showRota,
+                currentStaff: widget.currentStaff,
+                firestoreService: _firestoreService,
+              ),
             ),
-            _QuickNotesTab(
-              currentStaff: widget.currentStaff,
-              firestoreService: _firestoreService,
+            _centerTab(
+              _QuickNotesTab(
+                currentStaff: widget.currentStaff,
+                firestoreService: _firestoreService,
+              ),
             ),
+            if (showAboutMe)
+              AboutMePage(
+                schoolId: schoolId,
+                classroomId: classroomId,
+                embedded: true,
+                editable: false,
+              ),
           ],
         ),
       ),
     );
   }
+
+  Widget _centerTab(Widget child) => Center(
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 936),
+      child: child,
+    ),
+  );
 }
 
 class _StartHereTab extends StatelessWidget {
@@ -718,10 +757,12 @@ class _HandoverEmptyCard extends StatelessWidget {
 }
 
 class _StaffDocumentsTab extends StatelessWidget {
+  final bool showRota;
   final StaffProfile currentStaff;
   final FirestoreService firestoreService;
 
   const _StaffDocumentsTab({
+    required this.showRota,
     required this.currentStaff,
     required this.firestoreService,
   });
@@ -767,6 +808,7 @@ class _StaffDocumentsTab extends StatelessWidget {
                 child: _StaffDocumentCard(
                   staff: staff,
                   viewer: currentStaff,
+                  showRota: showRota,
                   canEdit: staff.id == currentStaff.id,
                   firestoreService: firestoreService,
                 ),
@@ -780,12 +822,14 @@ class _StaffDocumentsTab extends StatelessWidget {
 }
 
 class _StaffDocumentCard extends StatelessWidget {
+  final bool showRota;
   final StaffProfile staff;
   final StaffProfile viewer;
   final bool canEdit;
   final FirestoreService firestoreService;
 
   const _StaffDocumentCard({
+    required this.showRota,
     required this.staff,
     required this.viewer,
     required this.canEdit,
@@ -998,7 +1042,8 @@ class _StaffDocumentCard extends StatelessWidget {
                       child: const Icon(Icons.visibility_rounded),
                     ),
             children: [
-              if (ClassroomSessionService.instance.hasClassroomSession &&
+              if (showRota &&
+                  ClassroomSessionService.instance.hasClassroomSession &&
                   staff.staffRole == StaffRole.sna &&
                   (viewer.id == staff.id ||
                       viewer.staffRole == StaffRole.substitute))

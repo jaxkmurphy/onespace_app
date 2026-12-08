@@ -1,5 +1,33 @@
 {
   "@@locale": "en",
+  "goalActive": "Active goal",
+  "goalReviewAdd": "Add review",
+  "goalReviewHistory": "Review history",
+  "goalReviewNotes": "What helped, and what could change?",
+  "goalReviewContinue": "Continue",
+  "goalReviewAdjust": "Adjust",
+  "goalReviewClose": "Close goal",
+  "goalReviewClosed": "Goal closed",
+  "goalReviewEmpty": "No reviews yet.",
+  "supportPlansTitle": "Student Support Plans",
+  "supportPlansIntro": "Record pupil goals, support strategies and review dates.",
+  "supportPlansAdd": "Add goal",
+  "supportPlansGoal": "Goal",
+  "supportPlansStrategy": "What adults will do",
+  "supportPlansReview": "Review date",
+  "supportPlansPickDate": "Choose a date",
+  "supportPlansEmpty": "No goals yet.",
+  "aboutMeHandoverIntro": "Get to know each pupil at a glance: what they enjoy, how they communicate, and what helps them.",
+  "aboutMeAdminDescription": "Pupil strengths, preferences and practical support.",
+  "aboutMeTitle": "About Me",
+  "aboutMeIntro": "Choose a pupil to see what helps them.",
+  "aboutMeStrengths": "What I enjoy and do well",
+  "aboutMePreferences": "What I prefer to avoid",
+  "aboutMeCommunication": "How I communicate",
+  "aboutMeStressors": "What can be stressful for me",
+  "aboutMeSupport": "What helps me",
+  "aboutMeEmpty": "Nothing has been added yet.",
+  "nowNextAdminDescription": "Now/Next visual boards for children.",
   "viewRota": "View Rota",
   "noRotaCoverForDate": "No cover assigned for this date.",
   "rota": "Staff rota",
@@ -971,11 +999,11 @@
   "@staffScheduleSubtitle": {
     "description": "Text used in the app for staff schedule subtitle."
   },
-  "whenThenSetup": "When–Then Setup",
+  "whenThenSetup": "Now/Next Setup",
   "@whenThenSetup": {
     "description": "Text used in the app for when then setup."
   },
-  "staffWhenThenSubtitle": "Create When–Then activities and rewards.",
+  "staffWhenThenSubtitle": "Create Now/Next activities and rewards.",
   "@staffWhenThenSubtitle": {
     "description": "Text used in the app for staff when then subtitle."
   },
@@ -1073,7 +1101,7 @@
   "@childScheduleSubtitle": {
     "description": "Text used in the app for child schedule subtitle."
   },
-  "whenThen": "When–Then",
+  "whenThen": "Now/Next",
   "@whenThen": {
     "description": "Text used in the app for when then."
   },
@@ -1250,7 +1278,7 @@
   "@allCaughtUp": {
     "description": "Positive heading shown when a child has no active plan."
   },
-  "noActiveWhenThen": "No active When–Then board right now",
+  "noActiveWhenThen": "No active Now/Next board right now",
   "@noActiveWhenThen": {
     "description": "Message shown when a child has no active When–Then board."
   },
@@ -1258,11 +1286,11 @@
   "@newPlanWillAppear": {
     "description": "Explanation shown when a child has no active plan."
   },
-  "whenLabel": "WHEN",
+  "whenLabel": "NOW",
   "@whenLabel": {
     "description": "Heading for the activity side of a When–Then board."
   },
-  "thenLabel": "THEN",
+  "thenLabel": "NEXT",
   "@thenLabel": {
     "description": "Heading for the reward side of a When–Then board."
   },
@@ -1295,7 +1323,7 @@
   "@tapRewardYouWouldLike": {
     "description": "Instruction below the reward heading."
   },
-  "finishWhenEnjoyReward": "Finish your WHEN activity, then enjoy your reward!",
+  "finishWhenEnjoyReward": "Here’s what’s happening now and what’s coming next.",
   "@finishWhenEnjoyReward": {
     "description": "Encouragement shown before a child finishes their activity."
   },
@@ -1315,11 +1343,11 @@
   "@noChildProfilesFound": {
     "description": "Message shown when there are no child profiles."
   },
-  "chooseWhenActivityFirst": "Choose the WHEN activity first.",
+  "chooseWhenActivityFirst": "Choose the NOW activity first.",
   "@chooseWhenActivityFirst": {
     "description": "Validation for creating a When–Then board."
   },
-  "chooseOneToThreeRewards": "Choose between 1 and 3 THEN rewards.",
+  "chooseOneToThreeRewards": "Choose between 1 and 3 NEXT rewards.",
   "@chooseOneToThreeRewards": {
     "description": "Validation for selecting When–Then rewards."
   },
@@ -1327,11 +1355,11 @@
   "@selectedRewardUnavailable": {
     "description": "Error shown when a selected reward was removed."
   },
-  "whenThenBoardCreated": "When–Then board created successfully",
+  "whenThenBoardCreated": "Now/Next board created successfully",
   "@whenThenBoardCreated": {
     "description": "Confirmation after creating a When–Then board."
   },
-  "whenThenCreateFailed": "Failed to create the When–Then board: {error}",
+  "whenThenCreateFailed": "Failed to create the Now/Next board: {error}",
   "@whenThenCreateFailed": {
     "description": "Error after creating a When–Then board.",
     "placeholders": {
@@ -1482,7 +1510,7 @@
   "@createClearVisualBoard": {
     "description": "Heading on the board creation tab."
   },
-  "createBoardIntro": "Choose who it is for, what happens WHEN, and what they can enjoy THEN.",
+  "createBoardIntro": "Choose who it is for, what happens NOW, and what they can enjoy NEXT.",
   "@createBoardIntro": {
     "description": "Introduction to creating a When–Then board."
   },
@@ -1490,7 +1518,7 @@
   "@creatingBoard": {
     "description": "Progress label while creating a board."
   },
-  "createWhenThenBoard": "Create When–Then Board",
+  "createWhenThenBoard": "Create Now/Next Board",
   "@createWhenThenBoard": {
     "description": "Button for creating a When–Then board."
   },
@@ -1527,7 +1555,7 @@
   "@manageOptionsIntro": {
     "description": "Guidance for naming When–Then options."
   },
-  "whenActivities": "WHEN Activities",
+  "whenActivities": "NOW Activities",
   "@whenActivities": {
     "description": "Heading for managed WHEN activities."
   },
@@ -1535,7 +1563,7 @@
   "@whenActivitiesDescription": {
     "description": "Description of WHEN activities."
   },
-  "thenRewards": "THEN Rewards",
+  "thenRewards": "NEXT Rewards",
   "@thenRewards": {
     "description": "Heading for managed THEN rewards."
   },
@@ -1551,7 +1579,7 @@
   "@noActiveBoard": {
     "description": "Status for a child without an active board."
   },
-  "whenActivitySummary": "WHEN: {activity}",
+  "whenActivitySummary": "NOW: {activity}",
   "@whenActivitySummary": {
     "description": "Activity summary on an active board.",
     "placeholders": {
@@ -1560,11 +1588,11 @@
       }
     }
   },
-  "thenWaitingForReward": "THEN: Waiting for reward choice",
+  "thenWaitingForReward": "NEXT: Waiting for reward choice",
   "@thenWaitingForReward": {
     "description": "Status before a child chooses a reward."
   },
-  "thenRewardSummary": "THEN: {reward}",
+  "thenRewardSummary": "NEXT: {reward}",
   "@thenRewardSummary": {
     "description": "Selected reward summary.",
     "placeholders": {
@@ -4656,7 +4684,7 @@
   "@missingStudentQuizDetails": {
     "description": "Text used in the app for missing student quiz details."
   },
-  "missingWhenThenChildDetails": "Missing When–Then child details.",
+  "missingWhenThenChildDetails": "Missing Now/Next child details.",
   "@missingWhenThenChildDetails": {
     "description": "Text used in the app for missing when then child details."
   },

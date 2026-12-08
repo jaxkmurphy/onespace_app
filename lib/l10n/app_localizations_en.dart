@@ -9,6 +9,93 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get goalActive => 'Active goal';
+
+  @override
+  String get goalReviewAdd => 'Add review';
+
+  @override
+  String get goalReviewHistory => 'Review history';
+
+  @override
+  String get goalReviewNotes => 'What helped, and what could change?';
+
+  @override
+  String get goalReviewContinue => 'Continue';
+
+  @override
+  String get goalReviewAdjust => 'Adjust';
+
+  @override
+  String get goalReviewClose => 'Close goal';
+
+  @override
+  String get goalReviewClosed => 'Goal closed';
+
+  @override
+  String get goalReviewEmpty => 'No reviews yet.';
+
+  @override
+  String get supportPlansTitle => 'Student Support Plans';
+
+  @override
+  String get supportPlansIntro =>
+      'Record pupil goals, support strategies and review dates.';
+
+  @override
+  String get supportPlansAdd => 'Add goal';
+
+  @override
+  String get supportPlansGoal => 'Goal';
+
+  @override
+  String get supportPlansStrategy => 'What adults will do';
+
+  @override
+  String get supportPlansReview => 'Review date';
+
+  @override
+  String get supportPlansPickDate => 'Choose a date';
+
+  @override
+  String get supportPlansEmpty => 'No goals yet.';
+
+  @override
+  String get aboutMeHandoverIntro =>
+      'Get to know each pupil at a glance: what they enjoy, how they communicate, and what helps them.';
+
+  @override
+  String get aboutMeAdminDescription =>
+      'Pupil strengths, preferences and practical support.';
+
+  @override
+  String get aboutMeTitle => 'About Me';
+
+  @override
+  String get aboutMeIntro => 'Choose a pupil to see what helps them.';
+
+  @override
+  String get aboutMeStrengths => 'What I enjoy and do well';
+
+  @override
+  String get aboutMePreferences => 'What I prefer to avoid';
+
+  @override
+  String get aboutMeCommunication => 'How I communicate';
+
+  @override
+  String get aboutMeStressors => 'What can be stressful for me';
+
+  @override
+  String get aboutMeSupport => 'What helps me';
+
+  @override
+  String get aboutMeEmpty => 'Nothing has been added yet.';
+
+  @override
+  String get nowNextAdminDescription => 'Now/Next visual boards for children.';
+
+  @override
   String get viewRota => 'View Rota';
 
   @override
@@ -789,11 +876,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get staffScheduleSubtitle => 'Create and edit the daily schedule.';
 
   @override
-  String get whenThenSetup => 'When–Then Setup';
+  String get whenThenSetup => 'Now/Next Setup';
 
   @override
-  String get staffWhenThenSubtitle =>
-      'Create When–Then activities and rewards.';
+  String get staffWhenThenSubtitle => 'Create Now/Next activities and rewards.';
 
   @override
   String get visualTimer => 'Visual Timer';
@@ -868,7 +954,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get childScheduleSubtitle => 'See what is happening today.';
 
   @override
-  String get whenThen => 'When–Then';
+  String get whenThen => 'Now/Next';
 
   @override
   String get childWhenThenSubtitle => 'See your next activity and reward.';
@@ -1001,17 +1087,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get allCaughtUp => 'You\'re all caught up!';
 
   @override
-  String get noActiveWhenThen => 'No active When–Then board right now';
+  String get noActiveWhenThen => 'No active Now/Next board right now';
 
   @override
   String get newPlanWillAppear =>
       'A new plan will appear here when it is ready.';
 
   @override
-  String get whenLabel => 'WHEN';
+  String get whenLabel => 'NOW';
 
   @override
-  String get thenLabel => 'THEN';
+  String get thenLabel => 'NEXT';
 
   @override
   String childPlanGreeting(String childName) {
@@ -1035,7 +1121,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get finishWhenEnjoyReward =>
-      'Finish your WHEN activity, then enjoy your reward!';
+      'Here’s what’s happening now and what’s coming next.';
 
   @override
   String get brilliantChoice => 'Brilliant choice!';
@@ -1050,21 +1136,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noChildProfilesFound => 'No child profiles were found.';
 
   @override
-  String get chooseWhenActivityFirst => 'Choose the WHEN activity first.';
+  String get chooseWhenActivityFirst => 'Choose the NOW activity first.';
 
   @override
-  String get chooseOneToThreeRewards => 'Choose between 1 and 3 THEN rewards.';
+  String get chooseOneToThreeRewards => 'Choose between 1 and 3 NEXT rewards.';
 
   @override
   String get selectedRewardUnavailable =>
       'One of the selected rewards is no longer available.';
 
   @override
-  String get whenThenBoardCreated => 'When–Then board created successfully';
+  String get whenThenBoardCreated => 'Now/Next board created successfully';
 
   @override
   String whenThenCreateFailed(String error) {
-    return 'Failed to create the When–Then board: $error';
+    return 'Failed to create the Now/Next board: $error';
   }
 
   @override
@@ -1169,13 +1255,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get createBoardIntro =>
-      'Choose who it is for, what happens WHEN, and what they can enjoy THEN.';
+      'Choose who it is for, what happens NOW, and what they can enjoy NEXT.';
 
   @override
   String get creatingBoard => 'Creating board...';
 
   @override
-  String get createWhenThenBoard => 'Create When–Then Board';
+  String get createWhenThenBoard => 'Create Now/Next Board';
 
   @override
   String get childProfilesLoadFailed => 'Could not load child profiles.';
@@ -1203,13 +1289,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Keep names short and clear so children can understand them quickly.';
 
   @override
-  String get whenActivities => 'WHEN Activities';
+  String get whenActivities => 'NOW Activities';
 
   @override
   String get whenActivitiesDescription => 'Tasks and activities to complete.';
 
   @override
-  String get thenRewards => 'THEN Rewards';
+  String get thenRewards => 'NEXT Rewards';
 
   @override
   String get thenRewardsDescription => 'Positive choices offered afterwards.';
@@ -1222,15 +1308,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String whenActivitySummary(String activity) {
-    return 'WHEN: $activity';
+    return 'NOW: $activity';
   }
 
   @override
-  String get thenWaitingForReward => 'THEN: Waiting for reward choice';
+  String get thenWaitingForReward => 'NEXT: Waiting for reward choice';
 
   @override
   String thenRewardSummary(String reward) {
-    return 'THEN: $reward';
+    return 'NEXT: $reward';
   }
 
   @override
@@ -3620,7 +3706,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get missingStudentQuizDetails => 'Missing student quiz details.';
 
   @override
-  String get missingWhenThenChildDetails => 'Missing When–Then child details.';
+  String get missingWhenThenChildDetails => 'Missing Now/Next child details.';
 
   @override
   String get missingCircleTimeDetails => 'Missing Circle Time details.';

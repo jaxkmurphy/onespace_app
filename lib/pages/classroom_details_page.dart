@@ -10,6 +10,7 @@ import '../services/firestore/admin_firestore_service.dart';
 import '../services/classroom_session_service.dart';
 import '../services/firestore_service.dart';
 import 'incident_log_page.dart';
+import 'about_me_page.dart';
 
 class ClassroomDetailsPage extends StatefulWidget {
   final String schoolId;
@@ -461,21 +462,39 @@ class _ClassroomDetailsPageState extends State<ClassroomDetailsPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        OutlinedButton.icon(
-                          icon: const Icon(Icons.event_note_rounded),
-                          label: Text(context.l10n.rota),
-                          onPressed:
-                              () => Navigator.of(context).push(
-                                MaterialPageRoute<void>(
-                                  builder:
-                                      (_) => StaffRotaPage(
-                                        schoolId: widget.schoolId,
-                                        classroomId: widget.classroomId,
-                                        admin: true,
-                                      ),
+                        if (_enabledFeatures.contains(
+                          ClassroomFeature.staffRota,
+                        ))
+                          OutlinedButton.icon(
+                            icon: const Icon(Icons.event_note_rounded),
+                            label: Text(context.l10n.rota),
+                            onPressed:
+                                () => Navigator.of(context).push(
+                                  MaterialPageRoute<void>(
+                                    builder:
+                                        (_) => StaffRotaPage(
+                                          schoolId: widget.schoolId,
+                                          classroomId: widget.classroomId,
+                                          admin: true,
+                                        ),
+                                  ),
                                 ),
-                              ),
-                        ),
+                          ),
+                        if (_enabledFeatures.contains(ClassroomFeature.aboutMe))
+                          OutlinedButton.icon(
+                            icon: const Icon(Icons.person_search_rounded),
+                            label: Text(context.l10n.aboutMeTitle),
+                            onPressed:
+                                () => Navigator.of(context).push(
+                                  MaterialPageRoute<void>(
+                                    builder:
+                                        (_) => AboutMePage(
+                                          schoolId: widget.schoolId,
+                                          classroomId: widget.classroomId,
+                                        ),
+                                  ),
+                                ),
+                          ),
                         _ClassroomOverviewCard(
                           classroom: classroom,
                           firestoreService: _firestoreService,
@@ -1059,8 +1078,22 @@ class _FeatureSettingsCardState extends State<_FeatureSettingsCard> {
                                 ? null
                                 : (enabled) =>
                                     widget.onFeatureChanged(feature, enabled),
-                        title: Text(feature.adminLabel),
-                        subtitle: Text(feature.adminDescription),
+                        title: Text(switch (feature) {
+                          ClassroomFeature.whenThen => context.l10n.whenThen,
+                          ClassroomFeature.aboutMe => context.l10n.aboutMeTitle,
+                          ClassroomFeature.supportPlans =>
+                            context.l10n.supportPlansTitle,
+                          _ => feature.adminLabel,
+                        }),
+                        subtitle: Text(switch (feature) {
+                          ClassroomFeature.whenThen =>
+                            context.l10n.nowNextAdminDescription,
+                          ClassroomFeature.aboutMe =>
+                            context.l10n.aboutMeAdminDescription,
+                          ClassroomFeature.supportPlans =>
+                            context.l10n.supportPlansIntro,
+                          _ => feature.adminDescription,
+                        }),
                         secondary: Icon(_iconForFeature(feature)),
                       ),
                     );
@@ -1122,6 +1155,18 @@ class _FeatureSettingsCardState extends State<_FeatureSettingsCard> {
         return Icons.record_voice_over_rounded;
       case ClassroomFeature.backgroundPicker:
         return Icons.palette_rounded;
+      case ClassroomFeature.staffRota:
+        return Icons.event_note_rounded;
+      case ClassroomFeature.childAccess:
+        return Icons.lock_person_rounded;
+      case ClassroomFeature.guidelines:
+        return Icons.menu_book_rounded;
+      case ClassroomFeature.mediaLibrary:
+        return Icons.perm_media_rounded;
+      case ClassroomFeature.aboutMe:
+        return Icons.person_search_rounded;
+      case ClassroomFeature.supportPlans:
+        return Icons.flag_outlined;
     }
   }
 }

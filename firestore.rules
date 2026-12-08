@@ -81,6 +81,42 @@ service cloud.firestore {
       }
 
       match /classrooms/{classroomId} {
+        match /pupil_support_plans/{pupilId}/goals/{goalId} {
+          match /reviews/{reviewId} {
+            allow read, create: if canAccessClassroom(schoolId, classroomId)
+              && exists(/databases/$(database)/documents/schools/$(schoolId)/classrooms/$(classroomId)/child_profiles/$(pupilId))
+              && exists(/databases/$(database)/documents/schools/$(schoolId)/classrooms/$(classroomId)/pupil_support_plans/$(pupilId)/goals/$(goalId))
+              && (request.method != 'create' || (
+                request.resource.data.keys().hasOnly(['notes', 'outcome', 'createdAt'])
+                && request.resource.data.notes is string
+                && request.resource.data.notes.size() > 0
+                && request.resource.data.notes.size() <= 800
+                && request.resource.data.outcome in ['continue', 'adjust', 'close']
+                && request.resource.data.createdAt == request.time
+              ));
+          }
+          allow read: if canAccessClassroom(schoolId, classroomId)
+            && exists(/databases/$(database)/documents/schools/$(schoolId)/classrooms/$(classroomId)/child_profiles/$(pupilId));
+          allow create, update: if canAccessClassroom(schoolId, classroomId)
+            && exists(/databases/$(database)/documents/schools/$(schoolId)/classrooms/$(classroomId)/child_profiles/$(pupilId))
+            && request.resource.data.keys().hasOnly(['goal', 'strategy', 'review'])
+            && request.resource.data.goal is string && request.resource.data.goal.size() <= 400
+            && request.resource.data.strategy is string && request.resource.data.strategy.size() <= 800
+            && request.resource.data.review is timestamp;
+        }
+
+        match /pupil_about_me/{pupilId} {
+          allow get: if canAccessClassroom(schoolId, classroomId);
+          allow create, update: if canAccessClassroom(schoolId, classroomId)
+            && exists(/databases/$(database)/documents/schools/$(schoolId)/classrooms/$(classroomId)/child_profiles/$(pupilId))
+            && request.resource.data.keys().hasOnly(['strengths', 'preferences', 'communication', 'stressors', 'support'])
+            && request.resource.data.strengths is string && request.resource.data.strengths.size() <= 400
+            && request.resource.data.preferences is string && request.resource.data.preferences.size() <= 400
+            && request.resource.data.communication is string && request.resource.data.communication.size() <= 400
+            && request.resource.data.stressors is string && request.resource.data.stressors.size() <= 400
+            && request.resource.data.support is string && request.resource.data.support.size() <= 400;
+        }
+
         match /rota_days/{day} {
           allow read, create, update: if canAccessClassroom(schoolId, classroomId);
         }

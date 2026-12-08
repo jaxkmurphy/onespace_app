@@ -7,6 +7,9 @@ import '../models/body_check_report.dart';
 import '../models/staff_profile.dart';
 import '../services/classroom_session_service.dart';
 import 'staff_rota_page.dart';
+import 'handover_hub_page.dart';
+import 'about_me_page.dart';
+import 'support_plans_page.dart';
 import '../services/firestore_service.dart';
 import '../l10n/l10n.dart';
 import '../l10n/learning_game_localizations.dart';
@@ -163,7 +166,8 @@ class _StaffProfileDashboardState extends State<StaffProfileDashboard> {
                 : null;
 
         final dailyTools = <Widget>[
-          if (_session.hasClassroomSession &&
+          if (_isFeatureEnabled(ClassroomFeature.staffRota) &&
+              _session.hasClassroomSession &&
               widget.profile.staffRole == StaffRole.sna)
             StaffDashboardFeatureCard(
               icon: Icons.event_note_rounded,
@@ -289,6 +293,42 @@ class _StaffProfileDashboardState extends State<StaffProfileDashboard> {
                   },
                 );
               },
+            ),
+          if (_session.hasClassroomSession &&
+              _isFeatureEnabled(ClassroomFeature.aboutMe))
+            StaffDashboardFeatureCard(
+              icon: Icons.person_search_rounded,
+              title: l10n.aboutMeTitle,
+              subtitle: l10n.aboutMeIntro,
+              color: const Color(0xFF5E7CE2),
+              onTap:
+                  () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder:
+                          (_) => AboutMePage(
+                            schoolId: _session.requireSchoolId,
+                            classroomId: _session.requireClassroomId,
+                          ),
+                    ),
+                  ),
+            ),
+          if (_session.hasClassroomSession &&
+              _isFeatureEnabled(ClassroomFeature.supportPlans))
+            StaffDashboardFeatureCard(
+              icon: Icons.flag_outlined,
+              title: l10n.supportPlansTitle,
+              subtitle: l10n.supportPlansIntro,
+              color: const Color(0xFF68469D),
+              onTap:
+                  () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder:
+                          (_) => SupportPlansPage(
+                            schoolId: _session.requireSchoolId,
+                            classroomId: _session.requireClassroomId,
+                          ),
+                    ),
+                  ),
             ),
           if (_isFeatureEnabled(ClassroomFeature.childNotes))
             StaffDashboardFeatureCard(
@@ -461,13 +501,14 @@ class _StaffProfileDashboardState extends State<StaffProfileDashboard> {
         ];
 
         final adminTools = <Widget>[
-          StaffDashboardFeatureCard(
-            icon: Icons.lock_person_rounded,
-            title: l10n.childAccess,
-            subtitle: l10n.staffChildAccessSubtitle,
-            color: const Color(0xFF455A64),
-            onTap: _openChildAccess,
-          ),
+          if (_isFeatureEnabled(ClassroomFeature.childAccess))
+            StaffDashboardFeatureCard(
+              icon: Icons.lock_person_rounded,
+              title: l10n.childAccess,
+              subtitle: l10n.staffChildAccessSubtitle,
+              color: const Color(0xFF455A64),
+              onTap: _openChildAccess,
+            ),
           if (_isFeatureEnabled(ClassroomFeature.incidentLog))
             StaffDashboardFeatureCard(
               icon: Icons.event_note_rounded,
@@ -491,29 +532,39 @@ class _StaffProfileDashboardState extends State<StaffProfileDashboard> {
               subtitle: l10n.staffHandoverSubtitle,
               color: const Color(0xFF5D6D7E),
               onTap: () {
-                Navigator.pushNamed(
-                  context,
-                  '/handover-hub',
-                  arguments: widget.profile,
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder:
+                        (_) => HandoverHubPage(
+                          currentStaff: widget.profile,
+                          showAboutMe: _isFeatureEnabled(
+                            ClassroomFeature.aboutMe,
+                          ),
+                          showRota: _isFeatureEnabled(
+                            ClassroomFeature.staffRota,
+                          ),
+                        ),
+                  ),
                 );
               },
             ),
-          StaffDashboardFeatureCard(
-            icon: Icons.menu_book_rounded,
-            title: l10n.staffGuidelines,
-            subtitle: l10n.staffGuidelinesDashboardSubtitle,
-            color: const Color(0xFF2E7D32),
-            onTap: () {
-              Navigator.pushNamed(
-                context,
-                '/guidelines',
-                arguments: {
-                  'staffProfile': widget.profile,
-                  'firestoreService': _firestoreService,
-                },
-              );
-            },
-          ),
+          if (_isFeatureEnabled(ClassroomFeature.guidelines))
+            StaffDashboardFeatureCard(
+              icon: Icons.menu_book_rounded,
+              title: l10n.staffGuidelines,
+              subtitle: l10n.staffGuidelinesDashboardSubtitle,
+              color: const Color(0xFF2E7D32),
+              onTap: () {
+                Navigator.pushNamed(
+                  context,
+                  '/guidelines',
+                  arguments: {
+                    'staffProfile': widget.profile,
+                    'firestoreService': _firestoreService,
+                  },
+                );
+              },
+            ),
           if (_isFeatureEnabled(ClassroomFeature.iconReset))
             StaffDashboardFeatureCard(
               icon: Icons.lock_reset_rounded,
@@ -528,22 +579,23 @@ class _StaffProfileDashboardState extends State<StaffProfileDashboard> {
                 );
               },
             ),
-          StaffDashboardFeatureCard(
-            icon: Icons.perm_media_rounded,
-            title: l10n.mediaLibrary,
-            subtitle: l10n.staffMediaLibrarySubtitle,
-            color: const Color(0xFF5E7CE2),
-            onTap: () {
-              Navigator.pushNamed(
-                context,
-                '/media-library',
-                arguments: {
-                  'staffProfile': widget.profile,
-                  'firestoreService': _firestoreService,
-                },
-              );
-            },
-          ),
+          if (_isFeatureEnabled(ClassroomFeature.mediaLibrary))
+            StaffDashboardFeatureCard(
+              icon: Icons.perm_media_rounded,
+              title: l10n.mediaLibrary,
+              subtitle: l10n.staffMediaLibrarySubtitle,
+              color: const Color(0xFF5E7CE2),
+              onTap: () {
+                Navigator.pushNamed(
+                  context,
+                  '/media-library',
+                  arguments: {
+                    'staffProfile': widget.profile,
+                    'firestoreService': _firestoreService,
+                  },
+                );
+              },
+            ),
         ];
 
         return Scaffold(

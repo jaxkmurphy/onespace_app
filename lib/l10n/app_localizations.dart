@@ -98,6 +98,174 @@ abstract class AppLocalizations {
     Locale('ga'),
   ];
 
+  /// No description provided for @goalActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active goal'**
+  String get goalActive;
+
+  /// No description provided for @goalReviewAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add review'**
+  String get goalReviewAdd;
+
+  /// No description provided for @goalReviewHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Review history'**
+  String get goalReviewHistory;
+
+  /// No description provided for @goalReviewNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'What helped, and what could change?'**
+  String get goalReviewNotes;
+
+  /// No description provided for @goalReviewContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get goalReviewContinue;
+
+  /// No description provided for @goalReviewAdjust.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust'**
+  String get goalReviewAdjust;
+
+  /// No description provided for @goalReviewClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close goal'**
+  String get goalReviewClose;
+
+  /// No description provided for @goalReviewClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal closed'**
+  String get goalReviewClosed;
+
+  /// No description provided for @goalReviewEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No reviews yet.'**
+  String get goalReviewEmpty;
+
+  /// No description provided for @supportPlansTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Student Support Plans'**
+  String get supportPlansTitle;
+
+  /// No description provided for @supportPlansIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Record pupil goals, support strategies and review dates.'**
+  String get supportPlansIntro;
+
+  /// No description provided for @supportPlansAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add goal'**
+  String get supportPlansAdd;
+
+  /// No description provided for @supportPlansGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal'**
+  String get supportPlansGoal;
+
+  /// No description provided for @supportPlansStrategy.
+  ///
+  /// In en, this message translates to:
+  /// **'What adults will do'**
+  String get supportPlansStrategy;
+
+  /// No description provided for @supportPlansReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review date'**
+  String get supportPlansReview;
+
+  /// No description provided for @supportPlansPickDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date'**
+  String get supportPlansPickDate;
+
+  /// No description provided for @supportPlansEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No goals yet.'**
+  String get supportPlansEmpty;
+
+  /// No description provided for @aboutMeHandoverIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Get to know each pupil at a glance: what they enjoy, how they communicate, and what helps them.'**
+  String get aboutMeHandoverIntro;
+
+  /// No description provided for @aboutMeAdminDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Pupil strengths, preferences and practical support.'**
+  String get aboutMeAdminDescription;
+
+  /// No description provided for @aboutMeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About Me'**
+  String get aboutMeTitle;
+
+  /// No description provided for @aboutMeIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a pupil to see what helps them.'**
+  String get aboutMeIntro;
+
+  /// No description provided for @aboutMeStrengths.
+  ///
+  /// In en, this message translates to:
+  /// **'What I enjoy and do well'**
+  String get aboutMeStrengths;
+
+  /// No description provided for @aboutMePreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'What I prefer to avoid'**
+  String get aboutMePreferences;
+
+  /// No description provided for @aboutMeCommunication.
+  ///
+  /// In en, this message translates to:
+  /// **'How I communicate'**
+  String get aboutMeCommunication;
+
+  /// No description provided for @aboutMeStressors.
+  ///
+  /// In en, this message translates to:
+  /// **'What can be stressful for me'**
+  String get aboutMeStressors;
+
+  /// No description provided for @aboutMeSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'What helps me'**
+  String get aboutMeSupport;
+
+  /// No description provided for @aboutMeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has been added yet.'**
+  String get aboutMeEmpty;
+
+  /// No description provided for @nowNextAdminDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Now/Next visual boards for children.'**
+  String get nowNextAdminDescription;
+
   /// No description provided for @viewRota.
   ///
   /// In en, this message translates to:
@@ -1481,13 +1649,13 @@ abstract class AppLocalizations {
   /// Text used in the app for when then setup.
   ///
   /// In en, this message translates to:
-  /// **'When–Then Setup'**
+  /// **'Now/Next Setup'**
   String get whenThenSetup;
 
   /// Text used in the app for staff when then subtitle.
   ///
   /// In en, this message translates to:
-  /// **'Create When–Then activities and rewards.'**
+  /// **'Create Now/Next activities and rewards.'**
   String get staffWhenThenSubtitle;
 
   /// Text used in the app for visual timer.
@@ -1619,7 +1787,7 @@ abstract class AppLocalizations {
   /// Text used in the app for when then.
   ///
   /// In en, this message translates to:
-  /// **'When–Then'**
+  /// **'Now/Next'**
   String get whenThen;
 
   /// Text used in the app for child when then subtitle.
@@ -1877,7 +2045,7 @@ abstract class AppLocalizations {
   /// Message shown when a child has no active When–Then board.
   ///
   /// In en, this message translates to:
-  /// **'No active When–Then board right now'**
+  /// **'No active Now/Next board right now'**
   String get noActiveWhenThen;
 
   /// Explanation shown when a child has no active plan.
@@ -1889,13 +2057,13 @@ abstract class AppLocalizations {
   /// Heading for the activity side of a When–Then board.
   ///
   /// In en, this message translates to:
-  /// **'WHEN'**
+  /// **'NOW'**
   String get whenLabel;
 
   /// Heading for the reward side of a When–Then board.
   ///
   /// In en, this message translates to:
-  /// **'THEN'**
+  /// **'NEXT'**
   String get thenLabel;
 
   /// Greeting above a child's When–Then plan.
@@ -1937,7 +2105,7 @@ abstract class AppLocalizations {
   /// Encouragement shown before a child finishes their activity.
   ///
   /// In en, this message translates to:
-  /// **'Finish your WHEN activity, then enjoy your reward!'**
+  /// **'Here’s what’s happening now and what’s coming next.'**
   String get finishWhenEnjoyReward;
 
   /// Celebration shown for a selected reward.
@@ -1967,13 +2135,13 @@ abstract class AppLocalizations {
   /// Validation for creating a When–Then board.
   ///
   /// In en, this message translates to:
-  /// **'Choose the WHEN activity first.'**
+  /// **'Choose the NOW activity first.'**
   String get chooseWhenActivityFirst;
 
   /// Validation for selecting When–Then rewards.
   ///
   /// In en, this message translates to:
-  /// **'Choose between 1 and 3 THEN rewards.'**
+  /// **'Choose between 1 and 3 NEXT rewards.'**
   String get chooseOneToThreeRewards;
 
   /// Error shown when a selected reward was removed.
@@ -1985,13 +2153,13 @@ abstract class AppLocalizations {
   /// Confirmation after creating a When–Then board.
   ///
   /// In en, this message translates to:
-  /// **'When–Then board created successfully'**
+  /// **'Now/Next board created successfully'**
   String get whenThenBoardCreated;
 
   /// Error after creating a When–Then board.
   ///
   /// In en, this message translates to:
-  /// **'Failed to create the When–Then board: {error}'**
+  /// **'Failed to create the Now/Next board: {error}'**
   String whenThenCreateFailed(String error);
 
   /// Title for editing a When–Then activity.
@@ -2165,7 +2333,7 @@ abstract class AppLocalizations {
   /// Introduction to creating a When–Then board.
   ///
   /// In en, this message translates to:
-  /// **'Choose who it is for, what happens WHEN, and what they can enjoy THEN.'**
+  /// **'Choose who it is for, what happens NOW, and what they can enjoy NEXT.'**
   String get createBoardIntro;
 
   /// Progress label while creating a board.
@@ -2177,7 +2345,7 @@ abstract class AppLocalizations {
   /// Button for creating a When–Then board.
   ///
   /// In en, this message translates to:
-  /// **'Create When–Then Board'**
+  /// **'Create Now/Next Board'**
   String get createWhenThenBoard;
 
   /// Error loading child profiles.
@@ -2225,7 +2393,7 @@ abstract class AppLocalizations {
   /// Heading for managed WHEN activities.
   ///
   /// In en, this message translates to:
-  /// **'WHEN Activities'**
+  /// **'NOW Activities'**
   String get whenActivities;
 
   /// Description of WHEN activities.
@@ -2237,7 +2405,7 @@ abstract class AppLocalizations {
   /// Heading for managed THEN rewards.
   ///
   /// In en, this message translates to:
-  /// **'THEN Rewards'**
+  /// **'NEXT Rewards'**
   String get thenRewards;
 
   /// Description of THEN rewards.
@@ -2261,19 +2429,19 @@ abstract class AppLocalizations {
   /// Activity summary on an active board.
   ///
   /// In en, this message translates to:
-  /// **'WHEN: {activity}'**
+  /// **'NOW: {activity}'**
   String whenActivitySummary(String activity);
 
   /// Status before a child chooses a reward.
   ///
   /// In en, this message translates to:
-  /// **'THEN: Waiting for reward choice'**
+  /// **'NEXT: Waiting for reward choice'**
   String get thenWaitingForReward;
 
   /// Selected reward summary.
   ///
   /// In en, this message translates to:
-  /// **'THEN: {reward}'**
+  /// **'NEXT: {reward}'**
   String thenRewardSummary(String reward);
 
   /// Confirmation after clearing a child's board.
@@ -6353,7 +6521,7 @@ abstract class AppLocalizations {
   /// Text used in the app for missing when then child details.
   ///
   /// In en, this message translates to:
-  /// **'Missing When–Then child details.'**
+  /// **'Missing Now/Next child details.'**
   String get missingWhenThenChildDetails;
 
   /// Text used in the app for missing circle time details.

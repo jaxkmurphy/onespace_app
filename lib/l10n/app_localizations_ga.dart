@@ -9,6 +9,97 @@ class AppLocalizationsGa extends AppLocalizations {
   AppLocalizationsGa([String locale = 'ga']) : super(locale);
 
   @override
+  String get goalActive => 'Sprioc ghníomhach';
+
+  @override
+  String get goalReviewAdd => 'Cuir athbhreithniú leis';
+
+  @override
+  String get goalReviewHistory => 'Stair athbhreithnithe';
+
+  @override
+  String get goalReviewNotes =>
+      'Cad a chabhraigh, agus cad a d’fhéadfaí a athrú?';
+
+  @override
+  String get goalReviewContinue => 'Lean ar aghaidh';
+
+  @override
+  String get goalReviewAdjust => 'Coigeartaigh';
+
+  @override
+  String get goalReviewClose => 'Dún an sprioc';
+
+  @override
+  String get goalReviewClosed => 'Sprioc dúnta';
+
+  @override
+  String get goalReviewEmpty => 'Níl aon athbhreithniú ann fós.';
+
+  @override
+  String get supportPlansTitle => 'Pleananna Tacaíochta do Dhaltaí';
+
+  @override
+  String get supportPlansIntro =>
+      'Taifead spriocanna, straitéisí tacaíochta agus dátaí athbhreithnithe.';
+
+  @override
+  String get supportPlansAdd => 'Cuir sprioc leis';
+
+  @override
+  String get supportPlansGoal => 'Sprioc';
+
+  @override
+  String get supportPlansStrategy => 'An méid a dhéanfaidh na daoine fásta';
+
+  @override
+  String get supportPlansReview => 'Dáta athbhreithnithe';
+
+  @override
+  String get supportPlansPickDate => 'Roghnaigh dáta';
+
+  @override
+  String get supportPlansEmpty => 'Níl aon spriocanna ann fós.';
+
+  @override
+  String get aboutMeHandoverIntro =>
+      'Cuir aithne ar gach dalta go tapa: na rudaí a thaitníonn leo, an chaoi a ndéanann siad cumarsáid agus na rudaí a chabhraíonn leo.';
+
+  @override
+  String get aboutMeAdminDescription =>
+      'Láidreachtaí, roghanna agus tacaíocht phraiticiúil do dhaltaí.';
+
+  @override
+  String get aboutMeTitle => 'Maidir Liom';
+
+  @override
+  String get aboutMeIntro =>
+      'Roghnaigh dalta le fáil amach cad a chabhraíonn leo.';
+
+  @override
+  String get aboutMeStrengths =>
+      'Na rudaí a thaitníonn liom agus a dhéanaim go maith';
+
+  @override
+  String get aboutMePreferences => 'Na rudaí is fearr liom a sheachaint';
+
+  @override
+  String get aboutMeCommunication => 'An chaoi a ndéanaim cumarsáid';
+
+  @override
+  String get aboutMeStressors => 'Na rudaí a chuireann strus orm';
+
+  @override
+  String get aboutMeSupport => 'Na rudaí a chabhraíonn liom';
+
+  @override
+  String get aboutMeEmpty => 'Níl aon rud curtha leis fós.';
+
+  @override
+  String get nowNextAdminDescription =>
+      'Boird amhairc Anois/Ar Aghaidh do pháistí.';
+
+  @override
   String get viewRota => 'Féach ar an rota';
 
   @override
@@ -803,11 +894,11 @@ class AppLocalizationsGa extends AppLocalizations {
       'Cruthaigh agus cuir an sceideal laethúil in eagar.';
 
   @override
-  String get whenThenSetup => 'Socrú Nuair–Ansin';
+  String get whenThenSetup => 'Socrú Anois/Ar Aghaidh';
 
   @override
   String get staffWhenThenSubtitle =>
-      'Cruthaigh gníomhaíochtaí agus luaíochtaí Nuair–Ansin.';
+      'Cruthaigh gníomhaíochtaí agus luaíochtaí Anois/Ar Aghaidh.';
 
   @override
   String get visualTimer => 'Amadóir Amhairc';
@@ -884,7 +975,7 @@ class AppLocalizationsGa extends AppLocalizations {
   String get childScheduleSubtitle => 'Féach cad atá ag tarlú inniu.';
 
   @override
-  String get whenThen => 'Nuair–Ansin';
+  String get whenThen => 'Anois/Ar Aghaidh';
 
   @override
   String get childWhenThenSubtitle =>
@@ -1022,17 +1113,18 @@ class AppLocalizationsGa extends AppLocalizations {
   String get allCaughtUp => 'Tá gach rud déanta agat!';
 
   @override
-  String get noActiveWhenThen => 'Níl aon bhord Nuair–Ansin gníomhach anois';
+  String get noActiveWhenThen =>
+      'Níl aon bhord Anois/Ar Aghaidh gníomhach anois';
 
   @override
   String get newPlanWillAppear =>
       'Beidh plean nua le feiceáil anseo nuair a bheidh sé réidh.';
 
   @override
-  String get whenLabel => 'NUAIR A';
+  String get whenLabel => 'ANOIS';
 
   @override
-  String get thenLabel => 'ANSIN';
+  String get thenLabel => 'AR AGHAIDH';
 
   @override
   String childPlanGreeting(String childName) {
@@ -1057,7 +1149,7 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get finishWhenEnjoyReward =>
-      'Críochnaigh do ghníomhaíocht NUAIR A, ansin bain sult as do luaíocht!';
+      'Seo a bhfuil ag tarlú anois agus a bhfuil ag teacht ina dhiaidh.';
 
   @override
   String get brilliantChoice => 'Rogha thar barr!';
@@ -1074,22 +1166,22 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get chooseWhenActivityFirst =>
-      'Roghnaigh an ghníomhaíocht NUAIR A ar dtús.';
+      'Roghnaigh an ghníomhaíocht ANOIS ar dtús.';
 
   @override
   String get chooseOneToThreeRewards =>
-      'Roghnaigh idir 1 agus 3 luaíocht ANSIN.';
+      'Roghnaigh idir 1 agus 3 luaíocht AR AGHAIDH.';
 
   @override
   String get selectedRewardUnavailable =>
       'Níl ceann de na luaíochtaí roghnaithe ar fáil a thuilleadh.';
 
   @override
-  String get whenThenBoardCreated => 'Cruthaíodh an bord Nuair–Ansin';
+  String get whenThenBoardCreated => 'Cruthaíodh an bord Anois/Ar Aghaidh';
 
   @override
   String whenThenCreateFailed(String error) {
-    return 'Níorbh fhéidir an bord Nuair–Ansin a chruthú: $error';
+    return 'Níorbh fhéidir an bord Anois/Ar Aghaidh a chruthú: $error';
   }
 
   @override
@@ -1194,13 +1286,13 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get createBoardIntro =>
-      'Roghnaigh cé dó atá sé, cad a tharlaíonn NUAIR A, agus cad is féidir leo taitneamh a bhaint as ANSIN.';
+      'Roghnaigh cé dó atá sé, cad a tharlaíonn ANOIS, agus cad is féidir leo taitneamh a bhaint as AR AGHAIDH.';
 
   @override
   String get creatingBoard => 'Bord á chruthú...';
 
   @override
-  String get createWhenThenBoard => 'Cruthaigh Bord Nuair–Ansin';
+  String get createWhenThenBoard => 'Cruthaigh Bord Anois/Ar Aghaidh';
 
   @override
   String get childProfilesLoadFailed =>
@@ -1229,14 +1321,14 @@ class AppLocalizationsGa extends AppLocalizations {
       'Coinnigh ainmneacha gearr agus soiléir ionas gur féidir le páistí iad a thuiscint go tapa.';
 
   @override
-  String get whenActivities => 'Gníomhaíochtaí NUAIR A';
+  String get whenActivities => 'Gníomhaíochtaí ANOIS';
 
   @override
   String get whenActivitiesDescription =>
       'Tascanna agus gníomhaíochtaí le déanamh.';
 
   @override
-  String get thenRewards => 'Luaíochtaí ANSIN';
+  String get thenRewards => 'Luaíochtaí AR AGHAIDH';
 
   @override
   String get thenRewardsDescription =>
@@ -1250,15 +1342,16 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String whenActivitySummary(String activity) {
-    return 'NUAIR A: $activity';
+    return 'ANOIS: $activity';
   }
 
   @override
-  String get thenWaitingForReward => 'ANSIN: Ag fanacht le rogha luaíochta';
+  String get thenWaitingForReward =>
+      'AR AGHAIDH: Ag fanacht le rogha luaíochta';
 
   @override
   String thenRewardSummary(String reward) {
-    return 'ANSIN: $reward';
+    return 'AR AGHAIDH: $reward';
   }
 
   @override
@@ -3690,7 +3783,7 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get missingWhenThenChildDetails =>
-      'Tá sonraí páiste When–Then ar iarraidh.';
+      'Tá sonraí páiste Now/Next ar iarraidh.';
 
   @override
   String get missingCircleTimeDetails => 'Tá sonraí Circle Time ar iarraidh.';

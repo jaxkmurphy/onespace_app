@@ -1,5 +1,33 @@
 {
   "@@locale": "ga",
+  "goalActive": "Sprioc ghníomhach",
+  "goalReviewAdd": "Cuir athbhreithniú leis",
+  "goalReviewHistory": "Stair athbhreithnithe",
+  "goalReviewNotes": "Cad a chabhraigh, agus cad a d’fhéadfaí a athrú?",
+  "goalReviewContinue": "Lean ar aghaidh",
+  "goalReviewAdjust": "Coigeartaigh",
+  "goalReviewClose": "Dún an sprioc",
+  "goalReviewClosed": "Sprioc dúnta",
+  "goalReviewEmpty": "Níl aon athbhreithniú ann fós.",
+  "supportPlansTitle": "Pleananna Tacaíochta do Dhaltaí",
+  "supportPlansIntro": "Taifead spriocanna, straitéisí tacaíochta agus dátaí athbhreithnithe.",
+  "supportPlansAdd": "Cuir sprioc leis",
+  "supportPlansGoal": "Sprioc",
+  "supportPlansStrategy": "An méid a dhéanfaidh na daoine fásta",
+  "supportPlansReview": "Dáta athbhreithnithe",
+  "supportPlansPickDate": "Roghnaigh dáta",
+  "supportPlansEmpty": "Níl aon spriocanna ann fós.",
+  "aboutMeHandoverIntro": "Cuir aithne ar gach dalta go tapa: na rudaí a thaitníonn leo, an chaoi a ndéanann siad cumarsáid agus na rudaí a chabhraíonn leo.",
+  "aboutMeAdminDescription": "Láidreachtaí, roghanna agus tacaíocht phraiticiúil do dhaltaí.",
+  "aboutMeTitle": "Maidir Liom",
+  "aboutMeIntro": "Roghnaigh dalta le fáil amach cad a chabhraíonn leo.",
+  "aboutMeStrengths": "Na rudaí a thaitníonn liom agus a dhéanaim go maith",
+  "aboutMePreferences": "Na rudaí is fearr liom a sheachaint",
+  "aboutMeCommunication": "An chaoi a ndéanaim cumarsáid",
+  "aboutMeStressors": "Na rudaí a chuireann strus orm",
+  "aboutMeSupport": "Na rudaí a chabhraíonn liom",
+  "aboutMeEmpty": "Níl aon rud curtha leis fós.",
+  "nowNextAdminDescription": "Boird amhairc Anois/Ar Aghaidh do pháistí.",
   "viewRota": "Féach ar an rota",
   "noRotaCoverForDate": "Níl aon ionadaíocht sannta don dáta seo.",
   "rota": "Rota foirne",
@@ -971,11 +999,11 @@
   "@staffScheduleSubtitle": {
     "description": "Text used in the app for staff schedule subtitle."
   },
-  "whenThenSetup": "Socrú Nuair–Ansin",
+  "whenThenSetup": "Socrú Anois/Ar Aghaidh",
   "@whenThenSetup": {
     "description": "Text used in the app for when then setup."
   },
-  "staffWhenThenSubtitle": "Cruthaigh gníomhaíochtaí agus luaíochtaí Nuair–Ansin.",
+  "staffWhenThenSubtitle": "Cruthaigh gníomhaíochtaí agus luaíochtaí Anois/Ar Aghaidh.",
   "@staffWhenThenSubtitle": {
     "description": "Text used in the app for staff when then subtitle."
   },
@@ -1073,7 +1101,7 @@
   "@childScheduleSubtitle": {
     "description": "Text used in the app for child schedule subtitle."
   },
-  "whenThen": "Nuair–Ansin",
+  "whenThen": "Anois/Ar Aghaidh",
   "@whenThen": {
     "description": "Text used in the app for when then."
   },
@@ -1250,7 +1278,7 @@
   "@allCaughtUp": {
     "description": "Positive heading shown when a child has no active plan."
   },
-  "noActiveWhenThen": "Níl aon bhord Nuair–Ansin gníomhach anois",
+  "noActiveWhenThen": "Níl aon bhord Anois/Ar Aghaidh gníomhach anois",
   "@noActiveWhenThen": {
     "description": "Message shown when a child has no active When–Then board."
   },
@@ -1258,11 +1286,11 @@
   "@newPlanWillAppear": {
     "description": "Explanation shown when a child has no active plan."
   },
-  "whenLabel": "NUAIR A",
+  "whenLabel": "ANOIS",
   "@whenLabel": {
     "description": "Heading for the activity side of a When–Then board."
   },
-  "thenLabel": "ANSIN",
+  "thenLabel": "AR AGHAIDH",
   "@thenLabel": {
     "description": "Heading for the reward side of a When–Then board."
   },
@@ -1295,7 +1323,7 @@
   "@tapRewardYouWouldLike": {
     "description": "Instruction below the reward heading."
   },
-  "finishWhenEnjoyReward": "Críochnaigh do ghníomhaíocht NUAIR A, ansin bain sult as do luaíocht!",
+  "finishWhenEnjoyReward": "Seo a bhfuil ag tarlú anois agus a bhfuil ag teacht ina dhiaidh.",
   "@finishWhenEnjoyReward": {
     "description": "Encouragement shown before a child finishes their activity."
   },
@@ -1315,11 +1343,11 @@
   "@noChildProfilesFound": {
     "description": "Message shown when there are no child profiles."
   },
-  "chooseWhenActivityFirst": "Roghnaigh an ghníomhaíocht NUAIR A ar dtús.",
+  "chooseWhenActivityFirst": "Roghnaigh an ghníomhaíocht ANOIS ar dtús.",
   "@chooseWhenActivityFirst": {
     "description": "Validation for creating a When–Then board."
   },
-  "chooseOneToThreeRewards": "Roghnaigh idir 1 agus 3 luaíocht ANSIN.",
+  "chooseOneToThreeRewards": "Roghnaigh idir 1 agus 3 luaíocht AR AGHAIDH.",
   "@chooseOneToThreeRewards": {
     "description": "Validation for selecting When–Then rewards."
   },
@@ -1327,11 +1355,11 @@
   "@selectedRewardUnavailable": {
     "description": "Error shown when a selected reward was removed."
   },
-  "whenThenBoardCreated": "Cruthaíodh an bord Nuair–Ansin",
+  "whenThenBoardCreated": "Cruthaíodh an bord Anois/Ar Aghaidh",
   "@whenThenBoardCreated": {
     "description": "Confirmation after creating a When–Then board."
   },
-  "whenThenCreateFailed": "Níorbh fhéidir an bord Nuair–Ansin a chruthú: {error}",
+  "whenThenCreateFailed": "Níorbh fhéidir an bord Anois/Ar Aghaidh a chruthú: {error}",
   "@whenThenCreateFailed": {
     "description": "Error after creating a When–Then board.",
     "placeholders": {
@@ -1482,7 +1510,7 @@
   "@createClearVisualBoard": {
     "description": "Heading on the board creation tab."
   },
-  "createBoardIntro": "Roghnaigh cé dó atá sé, cad a tharlaíonn NUAIR A, agus cad is féidir leo taitneamh a bhaint as ANSIN.",
+  "createBoardIntro": "Roghnaigh cé dó atá sé, cad a tharlaíonn ANOIS, agus cad is féidir leo taitneamh a bhaint as AR AGHAIDH.",
   "@createBoardIntro": {
     "description": "Introduction to creating a When–Then board."
   },
@@ -1490,7 +1518,7 @@
   "@creatingBoard": {
     "description": "Progress label while creating a board."
   },
-  "createWhenThenBoard": "Cruthaigh Bord Nuair–Ansin",
+  "createWhenThenBoard": "Cruthaigh Bord Anois/Ar Aghaidh",
   "@createWhenThenBoard": {
     "description": "Button for creating a When–Then board."
   },
@@ -1527,7 +1555,7 @@
   "@manageOptionsIntro": {
     "description": "Guidance for naming When–Then options."
   },
-  "whenActivities": "Gníomhaíochtaí NUAIR A",
+  "whenActivities": "Gníomhaíochtaí ANOIS",
   "@whenActivities": {
     "description": "Heading for managed WHEN activities."
   },
@@ -1535,7 +1563,7 @@
   "@whenActivitiesDescription": {
     "description": "Description of WHEN activities."
   },
-  "thenRewards": "Luaíochtaí ANSIN",
+  "thenRewards": "Luaíochtaí AR AGHAIDH",
   "@thenRewards": {
     "description": "Heading for managed THEN rewards."
   },
@@ -1551,7 +1579,7 @@
   "@noActiveBoard": {
     "description": "Status for a child without an active board."
   },
-  "whenActivitySummary": "NUAIR A: {activity}",
+  "whenActivitySummary": "ANOIS: {activity}",
   "@whenActivitySummary": {
     "description": "Activity summary on an active board.",
     "placeholders": {
@@ -1560,11 +1588,11 @@
       }
     }
   },
-  "thenWaitingForReward": "ANSIN: Ag fanacht le rogha luaíochta",
+  "thenWaitingForReward": "AR AGHAIDH: Ag fanacht le rogha luaíochta",
   "@thenWaitingForReward": {
     "description": "Status before a child chooses a reward."
   },
-  "thenRewardSummary": "ANSIN: {reward}",
+  "thenRewardSummary": "AR AGHAIDH: {reward}",
   "@thenRewardSummary": {
     "description": "Selected reward summary.",
     "placeholders": {
@@ -4656,7 +4684,7 @@
   "@missingStudentQuizDetails": {
     "description": "Text used in the app for missing student quiz details."
   },
-  "missingWhenThenChildDetails": "Tá sonraí páiste When–Then ar iarraidh.",
+  "missingWhenThenChildDetails": "Tá sonraí páiste Now/Next ar iarraidh.",
   "@missingWhenThenChildDetails": {
     "description": "Text used in the app for missing when then child details."
   },
